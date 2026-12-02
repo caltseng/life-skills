@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request at its exact head, prioritizing simplicity, reliability and correctness under the adopting repository's instructions and required checks. Use for code, documentation, plan and test-only PR reviews; provide evidence-based blocking or follow-up findings without granting merge authority.
+description: Review a pull request at its exact head for simplicity, reliability and correctness, with a scoped UI reviewer for UI-affecting changes. Use for code, documentation, plan and test-only PR reviews under the adopting repository's rules; provide evidence-based findings without granting merge authority.
 ---
 
 # Pull request review
@@ -63,6 +63,63 @@ simpler alternative naming behavior preserved and removed. Fold supported findin
 into the output below, including focused validation and material uncertainty. Keep
 unsupported suspicions separate and say when there are no supported findings. This
 pass adds no approval gate or implementation authority.
+
+## UI reviewer for UI-affecting changes
+
+Assign the UI-reviewer role when the PR affects user-facing layout, controls, copy,
+styling, assets or interaction behavior. For non-UI changes, omit this pass. If the
+review is already being run as an authorized swarm, assign the UI slice to this
+reviewer and merge its findings into the normal review output. Otherwise perform the
+role within the existing review; this skill does not require extra agents or an
+orchestration framework. Claim independent review only when it actually occurred.
+
+At the pinned SHA, identify affected components and tasks, applicable UX/accessibility
+requirements and the selected design/approved brand. Inspect rendered components and
+exercise interactions when an authorized preview/browser is available, verifying that
+the preview represents that revision. Check representative desktop and narrow mobile
+viewports and relevant states such as loading, empty, error, populated, expanded and
+keyboard focus. Record actual viewport dimensions and states inspected; choose only
+states relevant to the change, not a repository-wide visual audit.
+
+Use these principles in context, not as instructions to redesign unrelated surfaces:
+
+1. **Recognizable, integrated controls.** Prefer recognizable icons over verbose labels
+   for familiar actions, with accessible names and visible labels when ambiguity
+   requires them. Consolidate redundant controls and use meaningful title hyperlinks
+   where they serve the same navigation task. Preserve discoverability, semantics and
+   keyboard/touch operation; do not make an unfamiliar action icon-only.
+2. **Compact information density.** Reduce needless vertical padding, oversized
+   headings/icons, multi-row controls and dividers. Preserve readable content, usable
+   touch targets, visible focus and responsive reflow; compactness is not crowding.
+3. **Self-explanatory public UX.** Remove redundant how-to prose, duplicated status
+   text, meaningless labels and internal owner/developer bookkeeping from public
+   surfaces. Preserve necessary errors, important state, disclosures and instructions
+   genuinely needed to complete the task.
+4. **Progressive disclosure.** Make primary content/actions obvious. Place secondary
+   actions in appropriate overflow or on-demand controls and allow finished work to
+   collapse where useful. Do not hide core tasks or make required state undiscoverable.
+5. **Product-appropriate identity.** Prefer distinctive, content-appropriate visual
+   identity; thematic motifs should reinforce meaning rather than add generic
+   ornament. Assess the selected design, not an invented universal palette, font or
+   theme. Personal aesthetic preference alone is not a defect.
+6. **Meaningful interactions.** Where appropriate to the selected design, interactions
+   and animation should be perceptible and useful. Preserve equivalent keyboard/touch
+   use, reduced-motion and pause behavior where relevant, stable playback and useful
+   content. Do not demand animation everywhere or add motion that obstructs tasks.
+7. **Preserve approved design.** Keep approved logos, colors and assets, and unaffected
+   design layers, unless the governing request authorizes changing them.
+
+For each UI finding, include component, state and viewport, exact `path:line` or range,
+observed evidence and user impact, the applicable requirement/principle and the simplest
+correction. Separate rendered/interactive observations from source-based findings and
+unverified hypotheses. If rendering, a relevant state or a viewport cannot be checked,
+state the capability/coverage gap; never claim browser evidence not obtained.
+
+Fold supported findings into **blocking** or **follow-up** alongside correctness and
+complexity findings, without duplicating them. Material UX/accessibility defects or
+explicit requirement violations can block under repository rules; aesthetic preferences
+alone are not blanket blockers. The UI role grants no redesign, edit or merge authority
+and does not replace existing correctness checks.
 
 ## Scope and validation
 

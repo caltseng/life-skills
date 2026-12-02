@@ -5,8 +5,8 @@ Reusable agent skills for evidence-based workflows:
 - [complexity-killer](.agents/skills/complexity-killer/SKILL.md) finds unnecessary
   complexity and blockers without weakening necessary safeguards.
 - [pr-review](.agents/skills/pr-review/SKILL.md) reviews an exact PR head for simplicity,
-  reliability and correctness, including a focused complexity-killer pass. A review
-  recommendation does not grant merge authority.
+  reliability and correctness, with a complexity-killer pass and a scoped UI reviewer
+  for UI-affecting changes. A review recommendation does not grant merge authority.
 - [expense-receipt-inventory](.agents/skills/expense-receipt-inventory/SKILL.md) builds
   itemized expense/work inventories from Monarch or other exports and authorized
   Gmail, Google Photos or supplied receipts, for home projects, vehicle repairs and more.
@@ -28,6 +28,11 @@ that supports skills and follow its skill-loading and repository-trust requireme
 Ask it to "Use complexity-killer to audit this change" or "Use pr-review to review
 this PR at its current head." Supply the change or PR and intended scope. Auditing
 and reviewing alone do not authorize edits; local repository rules still apply.
+
+The UI reviewer checks controls, density, clarity, progressive disclosure, visual
+identity, interactions and approved-design preservation. It records actual rendered
+coverage or gaps and joins an existing swarm only when one is already authorized;
+non-UI reviews need no extra reviewer.
 
 For expense work, ask "Use expense-receipt-inventory with this export to inventory
 vehicle repairs for the specified year." Confirm scope, accounts and a big-ticket
