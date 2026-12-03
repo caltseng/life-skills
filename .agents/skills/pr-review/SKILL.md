@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request at its exact head for simplicity, reliability and correctness, with a scoped UI reviewer for UI-affecting changes. Use for code, documentation, plan and test-only PR reviews under the adopting repository's rules; provide evidence-based findings without granting merge authority.
+description: Review a pull request at its exact head for simplicity, reliability, correctness and performance, with a scoped UI reviewer for UI-affecting changes. Use for code, documentation, plan and test-only PR reviews under the adopting repository's rules; provide evidence-based findings without granting merge authority.
 ---
 
 # Pull request review
@@ -63,6 +63,24 @@ simpler alternative naming behavior preserved and removed. Fold supported findin
 into the output below, including focused validation and material uncertainty. Keep
 unsupported suspicions separate and say when there are no supported findings. This
 pass adds no approval gate or implementation authority.
+
+## Performance pass
+
+At the pinned head, determine whether the changed reachable paths or contracts affect
+performance. For performance-affecting changes, apply the
+[performance-review skill](../performance-review/SKILL.md)'s method: establish supported
+workload, scale and existing budgets; trace real callers and aggregate costs; separate
+measured bottlenecks, structurally proven repeated work and hypotheses. Keep scope
+proportionate and use focused existing validation when authorized; no benchmark is
+mandatory for every PR. For non-performance-affecting changes, record why this pass
+is skipped rather than inventing optimization work.
+
+Reuse an applicable performance role in an already authorized review swarm; otherwise
+perform the method within the existing review. Do not require a new agent for trivial
+changes or create an orchestration framework. Fold supported findings into the normal
+blocking/follow-up output, keeping suspected opportunities separate and preserving the
+standalone method's behavior safeguards and evidence limits. Unsupported
+micro-optimization is not a blocker. This pass grants no edit or merge authority.
 
 ## UI reviewer for UI-affecting changes
 

@@ -4,9 +4,11 @@ Reusable agent skills for evidence-based workflows:
 
 - [complexity-killer](.agents/skills/complexity-killer/SKILL.md) finds unnecessary
   complexity and blockers without weakening necessary safeguards.
+- [performance-review](.agents/skills/performance-review/SKILL.md) traces real workloads
+  and aggregate costs, distinguishing measurements, proven repeated work and hypotheses.
 - [pr-review](.agents/skills/pr-review/SKILL.md) reviews an exact PR head for simplicity,
-  reliability and correctness, with a complexity-killer pass and a scoped UI reviewer
-  for UI-affecting changes. A review recommendation does not grant merge authority.
+  reliability, correctness and performance, applying complexity-killer and, when
+  relevant, performance-review and a scoped UI reviewer. Review grants no merge authority.
 - [expense-receipt-inventory](.agents/skills/expense-receipt-inventory/SKILL.md) builds
   itemized expense/work inventories from Monarch or other exports and authorized
   Gmail, Google Photos or supplied receipts, for home projects, vehicle repairs and more.
@@ -22,12 +24,14 @@ repository's skill directory:
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.github/skills/` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` |
 
-Install `pr-review` with `complexity-killer` as siblings so its relative link works.
-The expense inventory skill is standalone. Use an agent version
-that supports skills and follow its skill-loading and repository-trust requirements.
+Install `pr-review` with `complexity-killer` and `performance-review` as siblings so
+its relative links work. The performance and expense inventory skills are standalone.
+Use an agent version that supports skills and follow its skill-loading and
+repository-trust requirements.
 Ask it to "Use complexity-killer to audit this change" or "Use pr-review to review
 this PR at its current head." Supply the change or PR and intended scope. Auditing
 and reviewing alone do not authorize edits; local repository rules still apply.
+For a focused performance audit, ask "Use performance-review on this change."
 
 The UI reviewer checks controls, density, clarity, progressive disclosure, visual
 identity, interactions and approved-design preservation. It records actual rendered
@@ -41,6 +45,7 @@ Photos may require user-selected images or an export. Keep private records and
 inventory outputs outside Git and public artifacts. Installing the skill grants no
 account access.
 
-The two review skills were adapted from [caltseng/phalanx](https://github.com/caltseng/phalanx/tree/9c466a5dad496603a37eab64642e366181320c3b/.agents/skills)
-at commit `9c466a5dad496603a37eab64642e366181320c3b`. The review skill is
-repository-neutral; neither skill requires the source repository.
+The complexity-killer and original pr-review skills were adapted from
+[caltseng/phalanx](https://github.com/caltseng/phalanx/tree/9c466a5dad496603a37eab64642e366181320c3b/.agents/skills)
+at commit `9c466a5dad496603a37eab64642e366181320c3b`. All review skills are
+repository-neutral; historical performance examples are illustrations, not dependencies.
