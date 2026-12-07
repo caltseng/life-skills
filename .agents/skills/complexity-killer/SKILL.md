@@ -65,7 +65,8 @@ product requirement.
 ## Produce a concise, actionable audit
 
 Lead with the most consequential unnecessary blocking, then maintenance burden. Combine
-findings with the same cause. For each finding provide:
+findings with the same cause. When a caller such as pr-review supplies a finding format,
+report in that format. Otherwise, for each finding provide:
 
 - **Location and evidence:** exact `path:line` or range at the inspected revision, relevant
   callers/entry points, concrete condition and observed effect (or explicitly labeled
