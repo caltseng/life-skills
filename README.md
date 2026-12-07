@@ -6,9 +6,9 @@ Reusable agent skills for evidence-based workflows:
   complexity and blockers without weakening necessary safeguards.
 - [performance-review](.agents/skills/performance-review/SKILL.md) traces real workloads
   and aggregate costs, distinguishing measurements, proven repeated work and hypotheses.
-- [pr-review](.agents/skills/pr-review/SKILL.md) reviews an exact PR head for simplicity,
-  reliability, correctness and performance, applying complexity-killer and, when
-  relevant, performance-review and a scoped UI reviewer. Review grants no merge authority.
+- [pr-review](.agents/skills/pr-review/SKILL.md) reviews an exact PR head or audits a
+  repository or time window. It picks independent reviewer lenses, runs each alone and
+  merges their findings. Review grants no edit or merge authority.
 - [expense-receipt-inventory](.agents/skills/expense-receipt-inventory/SKILL.md) builds
   itemized expense/work inventories from Monarch or other exports and authorized
   Gmail, Google Photos or supplied receipts, for home projects, vehicle repairs and more.
@@ -25,18 +25,39 @@ repository's skill directory:
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` |
 
 Install `pr-review` with `complexity-killer` and `performance-review` as siblings so
-its relative links work. The performance and expense inventory skills are standalone.
-Use an agent version that supports skills and follow its skill-loading and
-repository-trust requirements.
-Ask it to "Use complexity-killer to audit this change" or "Use pr-review to review
-this PR at its current head." Supply the change or PR and intended scope. Auditing
-and reviewing alone do not authorize edits; local repository rules still apply.
-For a focused performance audit, ask "Use performance-review on this change."
+its relative links work. The complexity, performance and expense inventory skills
+are standalone. Use an agent version that supports skills and follow its
+skill-loading and repository-trust requirements.
 
-The UI reviewer checks controls, density, clarity, progressive disclosure, visual
-identity, interactions and approved-design preservation. It records actual rendered
-coverage or gaps and joins an existing swarm only when one is already authorized;
-non-UI reviews need no extra reviewer.
+### Review lenses
+
+`pr-review/SKILL.md` is the orchestrator. Each lens is a self-contained plain
+Markdown instruction that one reviewer can run without reading the others; all
+report in [one finding format](.agents/skills/pr-review/reviewers/finding-format.md).
+
+```text
+.agents/skills/
+  complexity-killer/SKILL.md      complexity lens (also a standalone skill)
+  performance-review/SKILL.md     performance lens (also a standalone skill)
+  pr-review/
+    SKILL.md                      orchestrator: scope, lens choice, merge
+    reviewers/
+      finding-format.md           shared finding format
+      correctness.md              correctness and reliability
+      code-quality.md             simplicity, reuse, duplication, tests, verbosity
+      docs.md                     doc drift, gaps and deletions
+      structure.md                layout, god files, dependency direction
+      runtime-compat.md           skills and instructions portable across runtimes
+      port-parity.md              replacement implementation parity
+      ui.md                       rendered UI and interaction review
+```
+
+Ask "Use pr-review to review this PR at its current head" or "Use pr-review to audit
+code changed in the last 7 days." Name lenses to limit the run, or hand a single lens
+file and the finding format to any agent. For a single standalone audit, ask "Use
+complexity-killer (or performance-review) on this change." Runtimes with subagents run
+lenses in parallel; others run them in sequence. Reviewing alone does not authorize
+edits; local repository rules still apply.
 
 For expense work, ask "Use expense-receipt-inventory with this export to inventory
 vehicle repairs for the specified year." Confirm scope, accounts and a big-ticket
