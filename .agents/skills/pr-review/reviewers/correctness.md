@@ -24,7 +24,9 @@ and tests before judging anything.
   without the change. Run the smallest existing checks covering affected paths when
   authorized; report exact commands and results and never imply an unrun check passed.
   Confirm CI results apply to the pinned revision; pending or failed required checks are
-  not passing evidence.
+  not passing evidence. Coordinate missing regression coverage with the
+  [test-quality lens](test-quality.md), which owns test value, anti-patterns and flakiness;
+  merge findings with the same cause.
 
 Every finding needs a concrete failure scenario. Report in the
 [shared finding format](finding-format.md).

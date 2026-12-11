@@ -47,7 +47,8 @@ report in [one finding format](.agents/skills/pr-review/reviewers/finding-format
     reviewers/
       finding-format.md           shared finding format
       correctness.md              correctness and reliability
-      code-quality.md             simplicity, reuse, duplication, tests, verbosity
+      code-quality.md             simplicity, reuse, duplication, verbosity
+      test-quality.md             behavioral value, test anti-patterns, flaky-test risks
       docs.md                     doc drift, gaps and deletions
       structure.md                layout, god files, dependency direction
       runtime-compat.md           skills and instructions portable across runtimes
@@ -61,6 +62,13 @@ file and the finding format to any agent. For a single standalone audit, ask "Us
 complexity-killer (or performance-review) on this change." Runtimes with subagents run
 lenses in parallel; others run them in sequence. Reviewing alone does not authorize
 edits; local repository rules still apply.
+
+The [test-quality lens](.agents/skills/pr-review/reviewers/test-quality.md) runs when
+tests or tested behavior change, or an explicitly requested audit includes test quality.
+It recommends keeping only tests with identifiable behavioral or invariant value,
+checks false-confidence anti-patterns and specific flaky-test risks, and distinguishes
+legitimate constant/version contracts from tests that merely repeat values. It scopes
+review to affected tests, not unrelated suites, and grants no test-deletion authority.
 
 For expense work, ask "Use expense-receipt-inventory with this export to inventory
 vehicle repairs for the specified year." Confirm scope, accounts and a big-ticket

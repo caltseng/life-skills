@@ -18,11 +18,10 @@ correctness or performance cost.
   performance lens.
 - **Style.** Inconsistency with the surrounding code or the repository's formatter and
   linter, only where it hurts reading. Do not report preferences the tools allow.
-- **Useless tests.** Tests that only restate the implementation, check constants,
-  re-test the framework or duplicate another case. Missing focused regression cases for
-  changed behavior are findings too.
 - **Over-verbosity.** Long functions, comments that restate code, defensive checks a
   trusted caller already guarantees, and logging or output nobody reads.
 
 Leave gates, waits, retries and compatibility scaffolding to the complexity lens and
-docs to the docs lens. Report in the [shared finding format](finding-format.md).
+docs to the docs lens. Leave test value, test anti-patterns and flakiness to the
+[test-quality lens](test-quality.md); merge overlapping findings rather than repeating
+them. Report in the [shared finding format](finding-format.md).

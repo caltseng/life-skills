@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request at its exact head, or audit a repository or time window, by running independent reviewer lenses (correctness, code quality, complexity, performance, docs, structure, AI runtime compatibility, port parity, UI) and merging their findings. Provides evidence-based findings without granting edit or merge authority.
+description: Review a pull request at its exact head, or audit a repository or time window, by running independent reviewer lenses (correctness, code quality, test quality, complexity, performance, docs, structure, AI runtime compatibility, port parity, UI) and merging their findings. Provides evidence-based findings without granting edit or merge authority.
 ---
 
 # Review orchestrator
@@ -26,6 +26,7 @@ pin one of:
 | --- | --- |
 | [Correctness and reliability](reviewers/correctness.md) | Code or behavior changes |
 | [Code quality](reviewers/code-quality.md) | Code or tests change |
+| [Test quality](reviewers/test-quality.md) | Tests or tested behavior change, or an explicitly requested audit includes test quality |
 | [Complexity](../complexity-killer/SKILL.md) | New logic, state, gates, retries or abstractions |
 | [Performance](../performance-review/SKILL.md) | Changed paths affect latency, throughput or resources |
 | [Documentation](reviewers/docs.md) | Docs change, or code changes something documented |
@@ -35,6 +36,7 @@ pin one of:
 | [UI](reviewers/ui.md) | User-facing layout, copy, styling or interactions change |
 
 Honor a caller's explicit lens list. Record each skipped lens with a one-line reason.
+Keep test-quality review scoped to affected tests and behavior, not unrelated suites.
 
 ## 3. Run each lens independently
 
