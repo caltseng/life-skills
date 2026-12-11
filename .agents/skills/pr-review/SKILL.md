@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request at its exact head, or audit a repository or time window, by running independent reviewer lenses (correctness, code quality, test quality, complexity, performance, docs, structure, AI runtime compatibility, port parity, UI) and merging their findings. Provides evidence-based findings without granting edit or merge authority.
+description: Review a pull request at its exact head, or audit a repository or time window, by running independent reviewer lenses (correctness, security, code quality, test quality, complexity, performance, docs, structure, AI runtime compatibility, port parity, UI) and merging their findings. Provides evidence-based findings without granting edit or merge authority.
 ---
 
 # Review orchestrator
@@ -25,6 +25,7 @@ pin one of:
 | Lens | Run when |
 | --- | --- |
 | [Correctness and reliability](reviewers/correctness.md) | Code or behavior changes |
+| [Security](reviewers/security.md) | Code, config, dependencies, permissions or trust boundaries change where security can be affected; explicit security audits, even without a diff |
 | [Code quality](reviewers/code-quality.md) | Code or tests change |
 | [Test quality](reviewers/test-quality.md) | Tests or tested behavior change, or an explicitly requested audit includes test quality |
 | [Complexity](../complexity-killer/SKILL.md) | New logic, state, gates, retries or abstractions |
@@ -37,6 +38,9 @@ pin one of:
 
 Honor a caller's explicit lens list. Record each skipped lens with a one-line reason.
 Keep test-quality review scoped to affected tests and behavior, not unrelated suites.
+Keep security review scoped to affected assets and trust paths, expanding across files
+only as needed to establish control, defenses and impact. Unrelated docs-only changes
+can skip security with a reason; security-relevant instructions are not an automatic skip.
 
 ## 3. Run each lens independently
 
@@ -45,6 +49,9 @@ Give each lens reviewer the pinned scope, the governing request, its lens file a
 Run lenses as parallel independent agents when the runtime supports them; otherwise
 run them one at a time, writing down each lens's findings before starting the next.
 Never claim independent review that did not happen.
+For actual vulnerability review, use an available specialized security-review agent
+when the runtime's governing instructions require it. If unavailable, report the gap
+and follow those instructions; do not silently substitute or claim specialist review.
 
 ## 4. Merge and verify
 
