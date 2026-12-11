@@ -47,6 +47,7 @@ report in [one finding format](.agents/skills/pr-review/reviewers/finding-format
     reviewers/
       finding-format.md           shared finding format
       correctness.md              correctness and reliability
+      security.md                 adversarial trust paths and vulnerability evidence
       code-quality.md             simplicity, reuse, duplication, verbosity
       test-quality.md             behavioral value, test anti-patterns, flaky-test risks
       docs.md                     doc drift, gaps and deletions
@@ -69,6 +70,17 @@ It recommends keeping only tests with identifiable behavioral or invariant value
 checks false-confidence anti-patterns and specific flaky-test risks, and distinguishes
 legitimate constant/version contracts from tests that merely repeat values. It scopes
 review to affected tests, not unrelated suites, and grants no test-deletion authority.
+
+The [security lens](.agents/skills/pr-review/reviewers/security.md) runs for
+security-affecting code, config, dependency, permission and trust-boundary changes.
+Ask "Use pr-review for a security audit of these paths at this revision" for an audit
+without a diff. It traces attacker control to concrete impact, distinguishes proven
+issues, supported risks and coverage gaps, and checks dependency advisories against
+actual exposure. Unrelated docs-only changes may skip it with a reason. Validation is
+read-only/safe by default; live probes and vulnerability publication need explicit
+authorization, and reports never include secret values. Use a specialized security
+reviewer when required by the runtime; report unavailable capabilities rather than
+claiming review that did not happen. No findings is not a guarantee of security.
 
 For expense work, ask "Use expense-receipt-inventory with this export to inventory
 vehicle repairs for the specified year." Confirm scope, accounts and a big-ticket
