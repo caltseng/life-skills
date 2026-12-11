@@ -86,16 +86,14 @@ For each supported finding, provide:
 - The simplest correction, behavior and safeguards preserved, and focused
   validation that would expose the regression or verify the improvement.
 
-Rank by actual impact using the adopting repository's severity rules. When used
-within PR review, fold supported findings into its blocking/follow-up output and
+Rank by actual impact using the adopting repository's severity rules. When a caller
+such as pr-review supplies a finding format, report in that format instead and
 combine shared causes rather than duplicating findings. Keep suspected opportunities
 separate; unsupported micro-optimization is not a blocker. If no material findings
 remain, say so and record the scoped paths and evidence limits honestly.
 
 Review alone grants no edit, approval or merge authority and bypasses no repository
-checks. Reuse an applicable performance role in an already authorized review swarm;
-otherwise apply this method within the existing review. Do not create a swarm
-framework or require a new agent for trivial or non-performance-affecting changes.
+checks.
 
 ## Illustrative history, not requirements
 
