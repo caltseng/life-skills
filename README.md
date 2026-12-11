@@ -12,6 +12,9 @@ Reusable agent skills for evidence-based workflows:
 - [expense-receipt-inventory](.agents/skills/expense-receipt-inventory/SKILL.md) builds
   itemized expense/work inventories from Monarch or other exports and authorized
   Gmail, Google Photos or supplied receipts, for home projects, vehicle repairs and more.
+- [github-wrapped](.agents/skills/github-wrapped/SKILL.md) turns a username and year
+  into a fun, evidence-backed GitHub recap with activity trends, top projects, linked
+  highlights and explicit counting, privacy and coverage limits.
 
 ## Install and use
 
@@ -25,8 +28,8 @@ repository's skill directory:
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` |
 
 Install `pr-review` with `complexity-killer` and `performance-review` as siblings so
-its relative links work. The complexity, performance and expense inventory skills
-are standalone. Use an agent version that supports skills and follow its
+its relative links work. The complexity, performance, expense inventory and GitHub
+Wrapped skills are standalone. Use an agent version that supports skills and follow its
 skill-loading and repository-trust requirements.
 
 ### Review lenses
@@ -65,6 +68,14 @@ threshold when running it. Gmail/Photos access depends on actual authorized tool
 Photos may require user-selected images or an export. Keep private records and
 inventory outputs outside Git and public artifacts. Installing the skill grants no
 account access.
+
+For an annual recap, ask "Use github-wrapped for USERNAME for YEAR." Omit those
+values to use the authenticated user and current year-to-date with an explicit
+cutoff. The skill reuses authorized `gh` access, collects read-only evidence and
+distinguishes profile contributions from timestamped PR, issue and review activity.
+Private details require appropriate scope; reports are private by default and
+publication requires separate authorization. Installing the skill does not run a
+report or grant account access.
 
 The complexity-killer and original pr-review skills were adapted from
 [caltseng/phalanx](https://github.com/caltseng/phalanx/tree/9c466a5dad496603a37eab64642e366181320c3b/.agents/skills)
