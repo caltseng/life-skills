@@ -33,12 +33,12 @@ This workflow requires no particular connector, export schema or new tooling.
    search, attachments and image reading; never invent a tool or claim a search ran.
 4. Persist lightweight coverage in the agreed private output location and update it
    after each successful stage and on interruption. Track each source as searched
-   (actual queries and bounds), no result within that search, not searched,
-   unsupported/unavailable, or awaiting user selection. Record account/period coverage
-   gaps, unexhausted pagination and remaining work; replace stale failure states after
-   successful reads. Missing access is not evidence that no receipt exists. Setup,
-   installation, new/recurring account access and tool-required permissions still need
-   applicable authorization.
+   (actual queries, bounds and read extent), no result within bounds, not searched,
+   unsupported/unavailable, or awaiting user selection. Record gaps by account and
+   period, remaining pages and work; replace stale statuses after successful reads.
+   Partial archives, unsearched sources and bounded no-result searches do not establish
+   absence or completeness. Setup, new or recurring access and tool-required
+   permissions still need authorization.
 5. Track separate unique counts for search summaries, full message bodies, attachments
    (metadata-only versus content read) and visually read images. Deduplicate source IDs
    across stages and resumed runs when applying any user-agreed budget; repeated fetches
@@ -59,47 +59,26 @@ number (and supplied transaction ID when present). Keep filtered-out rows tracea
 do not overwrite the source or silently discard parse failures. Minimize retained
 account identifiers. Missing currencies or ambiguous amounts remain unresolved.
 
-Inspect account-level date coverage, not just the export's overall date span: entire
-historical accounts may be absent. For an unmatched major purchase, check all original
-rows, categories and statement descriptors, then relevant historical expense alerts
-and payment confirmations using merchant, amount, date window and account clues.
-An alert may establish that the finance app recorded an expense on an account absent
-from this export; it does not establish why. Separate the observed gap from unverified
-account deletion, filtering, replacement or renaming.
-
-Represent missing-export expenses separately with stable source-derived identifiers,
-source type and evidence references; never fabricate original CSV row numbers.
-Link recovered ledger rows to these records rather than adding the expense again.
-Keep app-reported expenses distinct from bank-settled payments. Record notification
-and document timestamps separately; transaction date, pending status and settlement
-remain unknown unless the source states them.
-
-Build a candidate list using categories, merchant aliases, notes and user-provided
-assets/projects, not category labels alone. Prioritize big-ticket candidates without
-silently excluding smaller related deposits, balances, materials or credits. Include
-unmatched transactions. Separate transfers, card payments and other non-expense
-movements so the underlying purchase is not counted twice. Identify pending/posted
-duplicates and split parent/child rows before totaling; do not deduplicate by amount
-and date alone.
-Do not exclude retailers categorically; determine relevance from the purchased items.
+Build candidates from purchased items, categories, merchant aliases, notes and
+assets/projects; do not exclude merchants by type. Include unmatched transactions and
+related deposits, balances, materials and credits while prioritizing big-ticket items.
+For unmatched major purchases, check original rows across categories and descriptors,
+then search authorized alerts and payment confirmations by merchant, amount, dates and
+account clues. Check coverage per account and period; report gaps without guessing why.
+Track off-ledger evidence separately by source type, stable source-derived ID and
+locator, not an invented row number. Keep notice/document dates distinct from transaction
+dates and app reports distinct from settled payments; leave pending/settlement status
+unknown without evidence.
 
 ## Find and read relevant evidence
 
-Use the ledger to make bounded searches, starting with vendor/payee aliases, a payment
-date window, amount/currency and terms such as receipt, invoice or the relevant service.
-Adapt syntax to the tool's documented capabilities. Confirm the loaded query and
-results, not merely typed text or a successful click; if an in-place edit leaves stale
-results, use supported native navigation and verify again. Refine noisy searches with
-evidenced vendor domains, invoice/order IDs, asset/location clues and actual sender
-systems when supported. Expand relevant invoice threads instead of repeatedly reading
-noisy newsletter results. Expand dates or aliases when justified; record the bounds
-actually searched, and include relevant earlier deposits or later balances where authorized.
-Use result summaries to screen relevance before opening bodies; do not read irrelevant
-messages or sweep unrelated mail or photos. A relevant search hit is not receipt content
-or proof of service, date, amount or a link between an old asset photo and a later job.
-Check documented pagination parameters, exhaust useful targeted results when feasible,
-and record remaining pages and read extent. No results within a query or a supplied
-thread subset cannot establish that nothing else exists.
+Search by vendor aliases, date window, amount/currency and document or service terms.
+Use documented search and pagination controls; verify the query and loaded results,
+using supported navigation if results are stale. Refine noise with evidenced senders,
+domains, identifiers or asset/location clues. Screen summaries before opening bodies,
+expand relevant threads and exhaust useful pages where feasible. Widen dates or aliases
+only when justified, including authorized searches for related deposits/balances. Do not
+sweep unrelated records or treat results as inspected documents or verified facts.
 
 For Photos, suggest user-operated searches by vendor, receipt/invoice, project, asset
 and approximate dates when direct search is unavailable. A photo's capture/upload date
@@ -129,18 +108,10 @@ If image inspection is unsupported, request a readable document/transcription an
 label user-supplied text as such. Keep message/photo/document IDs or source filenames,
 links/locators where available, and page/image/line-item references.
 
-External AI summaries are investigative leads, not verified source documents. Generic
-citation labels without usable locators do not establish provenance. Seek original
-invoice/message identifiers, accessible links and relevant contents before adopting
-payment or certainty claims. Keep unresolved leads visible but outside verified payment
-totals; request narrowly identified missing documents only when they block reconciliation.
-
-When useful, provide a portable follow-up prompt for a user-operated external assistant:
-include explicit dates, scope, threshold/basis and known projects; ask for both new work
-and additional amounts or scope on known work, grouping/deduplication, payment versus
-quote/refund distinctions, evidence links, itemization, uncertainty and search limits.
-Do not assume access to the whole mailbox, linked datastore or PDF contents; a bounded
-provided archive is not full mailbox coverage.
+Secondhand summaries (including AI output) and citations without usable locators are
+leads only. Verify claims against original contents with identifiers and usable
+locators; show unresolved leads outside verified totals and request only missing
+documents that block reconciliation.
 
 ## Reconcile projects, items and payments
 
@@ -157,15 +128,16 @@ candidate relationship, but does not verify settlement, final scope or completio
 - A project/invoice may have several payments: deposits, installments and final balances.
   Link each ledger row once to the relevant payment relationship; do not count invoice
   totals as additional spending.
+- Exclude transfers and card payments from expense totals; resolve pending/posted and
+  split parent/child duplicates without relying on amount/date alone. Link recovered
+  ledger rows to existing off-ledger records rather than counting them again.
 - One payment may cover multiple invoices/items. Allocate only when evidence supports
   the allocation; otherwise retain a shared, unallocated payment. Do not invent item
   prices or prorate tax, discounts or costs without a supported basis.
-- Vendor totals, projects, invoices and payments are different entities. A newly found
-  invoice/item may fill missing scope or allocation rather than add spending. Reconcile
-  statements, invoice totals, deposits/credits, allocations and balances before treating
-  it as an additional paid project. Separate recurring service/warranty renewals from
-  initial installation; do not reach a project threshold by pooling unrelated maintenance
-  across years.
+- Keep vendor totals, projects, invoices and payments distinct. Reconcile statements,
+  invoices, credits and balances before treating new scope or allocation as extra
+  spending. Separate recurring work from original work; don't pool unrelated charges,
+  including across periods, to meet a project threshold.
 - Deduplicate forwarded emails, repeated attachments and photos of the same receipt
   using document identifiers and content. Preserve useful evidence references while
   counting the underlying obligation/payment once. Do not merge distinct recurring
@@ -187,40 +159,30 @@ dates remain unknown. Include supplied DIY activities separately, labeled as use
 reported; link evidenced material purchases without counting them again. Do not invent
 DIY hours, labor values or costs.
 
-Record user scope/completion clarifications as user-reported, not as independent
-invoices or successful payments. Completion may be confirmed while payment remains
-disputed or canceled. Final negotiations may supersede earlier requested scope:
-revise descriptions/itemization while preserving source history, rather than treating
-every contract revision as a new project.
+Label scope/completion clarifications as user-reported, not independent evidence or
+proof of payment. Keep completion separate from payment status. Apply superseding
+terms to the existing project's descriptions/items and preserve source history.
 
 ## Deliver an auditable inventory
 
-Use a concise report with linked tables or equivalent sections, not a mandatory new
-database/schema. Agree on a private destination outside Git-tracked/public artifacts.
-If the user chooses a spreadsheet or other editable datastore as source of truth,
-maintain one authoritative dataset; reports and CSV snapshots are derived or historical
-views, not separate editable masters. Use stable references joining projects, payments,
-items, evidence and coverage. Do not imply automatic synchronization or verified sharing
-permissions without configuring or checking them.
+Agree on a private destination outside tracked/public artifacts. Use linked sections
+with stable references for projects, payments, items, evidence and coverage; no new
+schema is required. If an editable datastore is chosen, keep one authoritative dataset
+and treat snapshots/reports as derived. Do not claim unverified sync or sharing.
 
-Before authorized datastore writes, read live data and preserve user edits, immutable
-source rows and derived/spilled formulas. Write source text as literal text, not formulas.
-Make appends/retries deduplicatable using stable references, then read back persisted
-values and relevant derived views. Never replay stale snapshot-generation scripts over
-the current canonical datastore. Permission to edit the inventory is not permission
-to modify its original evidence sources.
+For authorized writes, read live data and never overwrite user edits, immutable
+source rows or derived/spilled formulas; skip writes that cannot preserve them.
+Write source text literally, deduplicate appends/retries by stable ID, and read back
+saved values and relevant derived views. Never replay stale snapshots or edit evidence.
 
-By default, start with a compact top-level table ordered by payment date, newest first,
-with undated entries last; state any alternative ordering explicitly. Include stable
-references to details, payment date(s), separately evidenced work/delivery dates and
-document dates, item/project, amount/currency with its basis (paid, quoted, invoiced,
-app-reported or refunded), confidence and status/material gap. Keep unknown dates unknown and photo
-metadata labeled as clues, not work dates. Include plain-English descriptions, basic
-itemized scope and direct receipt/email links where available in the overview.
-Keep cancellation/debit conflicts, provisional refunds and photo-only unpaid or
-payment-unmatched documents and their amounts visible
-at this level. Retain actual debits, do not net provisional refunds, and exclude unmatched
-document amounts from paid spending. Include supporting sections:
+Start with a compact table, newest payment first and undated last unless stated
+otherwise. Include stable detail references, separate payment/work/delivery/document
+dates, plain-English itemized scope, direct evidence links when available, and amount,
+currency, basis (paid/quoted/invoiced/app-reported/refunded), confidence and gaps.
+Keep unknown dates unknown and photo metadata labeled as clues. Show disputed debits,
+provisional refunds, and unpaid or payment-unmatched documents (including photo-only
+evidence) with their amounts. Retain actual debits; never net provisional refunds or
+count unmatched amounts as paid. Include supporting sections:
 
 - **Project/service inventory:** stable project reference, asset, vendor, work/service
   dates, payment dates, scope/description, completion status and its evidence. Flag
@@ -241,16 +203,14 @@ Summarize reconciled paid totals separately from unreconciled ledger amounts,
 unallocated payments, estimates, unpaid invoices and user-reported DIY. Mark overlapping
 categories as non-additive. Break totals down by currency and distinguish the work-date
 and payment-date views. State search limits and the smallest concrete user actions
-needed to resolve material gaps. Account/period gaps or missing sources preclude
-zero-spend or completeness claims for the uncovered scope; some records in every month
-do not establish full coverage.
+needed to resolve material gaps. Never claim zero spending or completeness for
+uncovered accounts or periods.
 
 Before delivery, check that source rows/payments and receipt copies are not double
 counted, allocations balance where supported, totals can be traced to evidence, and
-every absent detail is labeled rather than fabricated. Keep the top-level table,
-supporting details, totals and persisted coverage consistent after revisions; do not
-leave a successful search labeled not searched. Remove unnecessary account,
-card and address details from outputs; retain only asset/location labels needed to
+every absent detail is labeled rather than fabricated. Keep the overview, details,
+totals and coverage consistent after revisions. Remove unnecessary account, card
+and address details from outputs; retain only asset/location labels needed to
 distinguish work. Keep exports, receipts and private outputs out of commits, public
 links and unrelated systems. Sources stay read-only: do not send mail, change ledger
 transactions, or edit/delete photos or messages.
