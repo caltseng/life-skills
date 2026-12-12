@@ -87,9 +87,10 @@ have been opened before the period.
 Paginate search and inspect `total_count` and `incomplete_results` (for example
 with `gh api --method GET search/issues -f q="$QUERY" -f per_page=100 --paginate --slurp`).
 At the 1,000-result cap, split into smaller time slices and then repository scopes
-as needed. Check each slice for truncation and deduplicate by node ID or
-host/repository/number. Honor throttling with bounded retries and disclose
-remaining gaps.
+as needed. Even below the cap, partition broad searches by known organization or
+repository to address GitHub's repository-scope limit. Check each slice for
+truncation and deduplicate by node ID or host/repository/number. Honor throttling
+with bounded retries and disclose remaining gaps, including unverified repository scope.
 
 ### 3. Reviews and collaboration
 
