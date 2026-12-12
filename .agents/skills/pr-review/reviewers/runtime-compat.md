@@ -7,10 +7,10 @@ wrote them.
 ## Check
 
 - **Locations.** Skills live where each supported runtime looks for them, or the
-  repository documents how to install them there. Common locations are
-  `.agents/skills/` (Codex), `.github/skills/` (Copilot) and `.claude/skills/`
-  (Claude Code); repository-wide guidance belongs in `AGENTS.md`. Verify against each
-  runtime's current documentation rather than assuming.
+  repository documents how to install them there. One copy in `.agents/skills/`
+  serves both Codex and Copilot; don't require separate copies for them. Claude
+  Code uses `.claude/skills/`; repository-wide guidance belongs in `AGENTS.md`.
+  Verify against each runtime's current documentation rather than assuming.
 - **Frontmatter.** Skill files use only fields every supported runtime accepts, such as
   `name` and `description`. Runtime-only keys, tool allowlists or model settings are
   findings unless the repository targets only that runtime.

@@ -16,9 +16,12 @@ repository's skill directory:
 
 | Agent | Repository directory |
 | --- | --- |
-| [OpenAI Codex](https://developers.openai.com/codex/skills) | `.agents/skills/` |
-| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.github/skills/` |
+| [OpenAI Codex](https://developers.openai.com/codex/skills) and [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.agents/skills/` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` |
+
+One copy in `.agents/skills/` serves both Codex and Copilot; no separate
+`.github/skills/` copy is needed. For personal skills, both also support
+`~/.agents/skills/` where local personal skills are available.
 
 Install `pr-review` with `complexity-killer` and `performance-review` as siblings so
 its relative links work. The other skills can be installed independently.
