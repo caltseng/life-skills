@@ -15,6 +15,9 @@ Reusable agent skills for evidence-based workflows:
 - [github-wrapped](.agents/skills/github-wrapped/SKILL.md) turns a username and year
   into a fun, evidence-backed GitHub recap with activity trends, top projects, linked
   highlights and explicit counting, privacy and coverage limits.
+- [windows-android-emulator](.agents/skills/windows-android-emulator/SKILL.md)
+  documents official Windows emulator setup, boot readiness, keyboard/window
+  troubleshooting and authorized mobile-app exploration boundaries.
 
 ## Install and use
 
@@ -28,9 +31,9 @@ repository's skill directory:
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` |
 
 Install `pr-review` with `complexity-killer` and `performance-review` as siblings so
-its relative links work. The complexity, performance, expense inventory and GitHub
-Wrapped skills are standalone. Use an agent version that supports skills and follow its
-skill-loading and repository-trust requirements.
+its relative links work. The complexity, performance, expense inventory, GitHub
+Wrapped and Windows Android emulator skills are standalone. Use an agent version
+that supports skills and follow its skill-loading and repository-trust requirements.
 
 ### Review lenses
 
@@ -96,6 +99,12 @@ distinguishes profile contributions from timestamped PR, issue and review activi
 Private details require appropriate scope; reports are private by default and
 publication requires separate authorization. Installing the skill does not run a
 report or grant account access.
+
+For emulator setup, ask "Use windows-android-emulator to set up or troubleshoot
+an official Android emulator on Windows." The skill checks existing installations
+before adding tools and separates boot/configuration evidence from successful app
+use or data export. Installation, license acceptance, system changes and account
+access still require their applicable authorization; reading the skill runs nothing.
 
 The complexity-killer and original pr-review skills were adapted from
 [caltseng/phalanx](https://github.com/caltseng/phalanx/tree/9c466a5dad496603a37eab64642e366181320c3b/.agents/skills)
