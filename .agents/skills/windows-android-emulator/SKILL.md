@@ -179,6 +179,16 @@ attempt failed while Android displayed `Process system isn't responding` over
 sign-in and a stylus-handwriting tutorial. Do not diagnose this as only a missing
 keyboard device or claim successful typing from the configuration checks.
 
+After navigation recovered, foreground focus was verified and
+`System.Windows.Forms.SendKeys.SendWait` entered diagnostic text through the host
+input path, confirmed visually without an ANR during that short test.
+`WScript.Shell.SendKeys` alone had not entered text reliably; failure of one
+synthetic host-input method does not prove a guest field or keyboard-device fault.
+ADB text entry had also worked, but tests a different path. Use nonsensitive text,
+verify actual insertion and focus, and avoid submitting forms. A successful
+synthetic host-input test is not confirmation of manual physical-keyboard typing
+or sustained UI health.
+
 **UI stalls and resource contention:** Inspect current host headroom and guest
 load as well as the visible UI; boot-time checks can become stale. The observed
 stall coincided with saturated host CPU, low free host memory and high guest CPU
@@ -191,10 +201,15 @@ settings for a typing complaint.
 
 An authorized, data-preserving cold boot with fewer guest cores and less RAM may
 be a proportionate mitigation when host headroom is low. A change from four cores
-and 4 GB to two cores and 2 GB was attempted, but its outcome was not yet verified.
-These are historical examples, not recommended universal values or a proven cure.
-Record each change and recheck boot, UI responsiveness and actual host typing;
-if recovery is unverified, say so rather than accumulating speculative tuning.
+and 4 GB to two cores and 2 GB initially still showed a System UI ANR. After allowing
+startup services to settle and reopening the Play Store, navigation and the short
+host-input test above succeeded. The retained AVD configuration and desktop shortcut
+used two cores/2 GB, with guest size 720x1600 and density 280. These are historical
+settings, not universal recommendations or proof that allocation changes alone
+fixed recurring stalls. Other concurrent host workloads were substantial; no
+unrelated processes were stopped. Keep any settling wait bounded, record each
+change, and recheck boot, UI responsiveness and typing rather than accumulating
+speculative tuning or claiming sustained recovery from one short test.
 
 **Off-screen window:** Identify the target QEMU window using its AVD name and port,
 then operate on that exact PID/window handle. Inspect the intended monitor's
