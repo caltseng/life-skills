@@ -103,8 +103,11 @@ Inspect the generated AVD's actual `config.ini` location. A Play Store image onc
 generated `PlayStore.enabled=no`; it was changed to `yes`, and the Play Store
 package was subsequently confirmed installed. This does not establish that the
 flag change was necessary. The flag alone does not install the Play Store or
-convert a non-Play image. `hw.ramSize=4G` was a working example, not a requirement;
-size guest memory against available host resources. For host keyboard input,
+convert a non-Play image. Do not prescribe a blanket `hw.ramSize=4G` or core count:
+check current free host memory, CPU utilization and competing workloads before
+launch and again during stalls, leaving headroom for Windows and other processes.
+A guest can boot with an allocation that still produces an unusable UI under
+contention; more guest resources are not automatically better. For host keyboard input,
 inspect `hw.keyboard` and set it to `yes` if needed. Modify only the selected AVD,
 while it is stopped.
 
@@ -154,7 +157,12 @@ state rather than returning success; do not poll forever. Then inspect:
 
 Require the intended serial to be online and the package query to succeed with a
 package path before claiming the Play Store is installed. This still does not
-prove store sign-in, target-app installation or the user's task works.
+prove a healthy UI, store sign-in, target-app installation or the user's task works.
+Responsive ADB and `sys.boot_completed=1` can coexist with a frozen Android UI.
+Separately check for system/app "isn't responding" dialogs, responsive navigation
+and actual host-keyboard text entry in the intended field using nonsensitive text.
+Do not treat input-device detection or programmatic text injection as a substitute
+for the host-keyboard test.
 
 ## Troubleshoot only the selected instance
 
@@ -166,8 +174,27 @@ without loading the old snapshot. This is not `-wipe-data`; preserve apps/sign-i
 Recheck boot readiness, then inspect the effective `hardware-qemu.ini` and
 `adb -s <serial> shell dumpsys input`. In the observed setup these showed
 `hw.keyboard = true` and a built-in AT Translated Set2 keyboard after restart.
-That verifies configuration/device detection, not human typing: confirm actual
-text entry in the intended field separately.
+That verified configuration/device detection only: a subsequent human typing
+attempt failed while Android displayed `Process system isn't responding` over
+sign-in and a stylus-handwriting tutorial. Do not diagnose this as only a missing
+keyboard device or claim successful typing from the configuration checks.
+
+**UI stalls and resource contention:** Inspect current host headroom and guest
+load as well as the visible UI; boot-time checks can become stale. The observed
+stall coincided with saturated host CPU, low free host memory and high guest CPU
+largely in kernel time. This supports investigating contention, not a proven root
+cause. Lowering live render resolution/density and hiding the software keyboard
+with a physical keyboard did not fix that freeze. Disabling
+`stylus_handwriting_enabled` and dismissing the tutorial did not establish recovery
+either; do not present these as proven remedies or automatically change secure
+settings for a typing complaint.
+
+An authorized, data-preserving cold boot with fewer guest cores and less RAM may
+be a proportionate mitigation when host headroom is low. A change from four cores
+and 4 GB to two cores and 2 GB was attempted, but its outcome was not yet verified.
+These are historical examples, not recommended universal values or a proven cure.
+Record each change and recheck boot, UI responsiveness and actual host typing;
+if recovery is unverified, say so rather than accumulating speculative tuning.
 
 **Off-screen window:** Identify the target QEMU window using its AVD name and port,
 then operate on that exact PID/window handle. Inspect the intended monitor's
