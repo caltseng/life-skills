@@ -5,6 +5,7 @@ Reusable agent skills for evidence-based workflows:
 - [complexity-killer](.agents/skills/complexity-killer/SKILL.md) finds unnecessary complexity and blockers.
 - [performance-review](.agents/skills/performance-review/SKILL.md) traces workload costs and bottlenecks.
 - [pr-review](.agents/skills/pr-review/SKILL.md) reviews an exact PR head or audits a repository or time window.
+- [instructions-audit](.agents/skills/instructions-audit/SKILL.md) trims and untangles agent instructions, skills and prompts.
 - [expense-receipt-inventory](.agents/skills/expense-receipt-inventory/SKILL.md) builds itemized expense inventories from exports and receipts.
 - [github-wrapped](.agents/skills/github-wrapped/SKILL.md) turns a username and year into an evidence-backed GitHub recap.
 - [windows-android-emulator](.agents/skills/windows-android-emulator/SKILL.md) guides official Android emulator setup and troubleshooting on Windows.
@@ -23,8 +24,9 @@ One copy in `.agents/skills/` serves both Codex and Copilot; no separate
 `.github/skills/` copy is needed. For personal skills, both also support
 `~/.agents/skills/` where local personal skills are available.
 
-Install `pr-review` with `complexity-killer` and `performance-review` as siblings so
-its relative links work. The other skills can be installed independently.
+Install `pr-review`, `complexity-killer`, `performance-review` and `instructions-audit`
+together as siblings so their relative links work. The other skills can be installed
+independently.
 
 ### Review lenses
 
@@ -36,6 +38,7 @@ Review alone does not authorize edits.
 - "Use complexity-killer to simplify this change without weakening safeguards."
 - "Use performance-review to find bottlenecks in this workload."
 - "Use pr-review to review this PR at its current head."
+- "Use instructions-audit on this repository's AGENTS.md and skills."
 - "Use expense-receipt-inventory with this export to inventory last year's vehicle repairs."
 - "Use github-wrapped for USERNAME for YEAR."
 - "Use windows-android-emulator to troubleshoot boot on Windows."

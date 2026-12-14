@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request at its exact head, or audit a repository or time window, by running independent reviewer lenses (correctness, security, code quality, test quality, complexity, performance, docs, structure, AI runtime compatibility, port parity, UI) and merging their findings. Provides evidence-based findings without granting edit or merge authority.
+description: Review a pull request at its exact head, or audit a repository or time window, by running independent reviewer lenses (correctness, security, code quality, test quality, complexity, performance, docs, structure, AI runtime compatibility, agent instructions, port parity, UI) and merging their findings. Provides evidence-based findings without granting edit or merge authority.
 ---
 
 # Review orchestrator
@@ -33,6 +33,7 @@ pin one of:
 | [Documentation](reviewers/docs.md) | Docs change, or code changes something documented |
 | [Structure and modularization](reviewers/structure.md) | Files are added, moved or grow large; audits |
 | [AI runtime compatibility](reviewers/runtime-compat.md) | Agent instructions, skills or prompts change |
+| [Agent instructions](../instructions-audit/SKILL.md) | Agent instructions, skills, prompts or agent definitions change |
 | [Port and rewrite parity](reviewers/port-parity.md) | A replacement implementation exists |
 | [UI](reviewers/ui.md) | User-facing layout, copy, styling or interactions change |
 
