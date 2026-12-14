@@ -40,7 +40,31 @@ Apply in context; do not redesign unrelated surfaces.
 7. **Preserve approved design.** Keep approved logos, colors, assets and unaffected
    design layers unless the request authorizes changing them.
 
+## User-facing copy
+
+Review all audience-facing strings, not just UI labels: descriptions, video details,
+metadata, notifications, errors, help text and other published copy. Flag AI-generated
+internal process detail and unnecessary verbosity; focus copy on the content, meaning
+or action useful to its audience.
+
+Model identifiers and comparisons, rejected transcription hypotheses or hallucinations,
+alignment methodology, audio packet/timestamp preservation claims, editing parameters
+and engineering QA notes generally belong in developer records, not public copy.
+Judge relevance in context: retain actionable limitations, warnings, uncertainty and
+required disclosures that affect how people use or trust the result. Rewrite those
+in audience terms rather than hiding them to make copy sound polished.
+
+For example:
+
+- **Internal-process noise:** "Compared base.en and small.en; rejected la-la
+  hallucinations. Automated phrase alignment; audio packets preserved; background
+  slowed to 0.5x."
+- **Content-focused:** "A reflection on pure religion: caring for others and keeping
+  oneself unpolluted, set beside a quiet lakeshore fire."
+  If relevant to using the video, add: "Lyric highlighting may be slightly out of sync."
+
 Each finding names the component, state and viewport, and separates rendered
-observations from source-based findings and hypotheses. Material UX or accessibility
+observations from source-based findings and hypotheses; for copy outside a rendered
+UI, name the string and audience-facing surface instead. Material UX or accessibility
 defects and explicit requirement violations may block; aesthetic preference alone does
 not. Report in the [shared finding format](finding-format.md).
