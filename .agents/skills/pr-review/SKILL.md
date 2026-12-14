@@ -35,7 +35,7 @@ pin one of:
 | [AI runtime compatibility](reviewers/runtime-compat.md) | Agent instructions, skills or prompts change |
 | [Agent instructions](../instructions-audit/SKILL.md) | Agent instructions, skills, prompts or agent definitions change |
 | [Port and rewrite parity](reviewers/port-parity.md) | A replacement implementation exists |
-| [UI](reviewers/ui.md) | User-facing layout, copy, styling or interactions change |
+| [UI](reviewers/ui.md) | User-facing strings (including published descriptions and metadata), layout, styling or interactions change |
 
 Honor a caller's explicit lens list. Record each skipped lens with a one-line reason.
 Keep test-quality review scoped to affected tests and behavior, not unrelated suites.
