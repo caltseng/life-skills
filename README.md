@@ -8,7 +8,7 @@ Reusable agent skills for evidence-based workflows:
 - [instructions-audit](.agents/skills/instructions-audit/SKILL.md) trims and untangles agent instructions, skills and prompts.
 - [expense-receipt-inventory](.agents/skills/expense-receipt-inventory/SKILL.md) builds itemized expense inventories from exports and receipts.
 - [github-wrapped](.agents/skills/github-wrapped/SKILL.md) turns a username and year into an evidence-backed GitHub recap.
-- [country-prayer-sheet](.agents/skills/country-prayer-sheet/SKILL.md) creates a one-page printable PDF with sourced prayer points, landmark and people photos.
+- [country-prayer-sheet](.agents/skills/country-prayer-sheet/SKILL.md) researches Operation World and local Christian sources for specific church and mission prayers in a one-page PDF with landmark and people photos.
 - [windows-android-emulator](.agents/skills/windows-android-emulator/SKILL.md) guides official Android emulator setup and troubleshooting on Windows.
 
 ## Install and use
@@ -42,7 +42,7 @@ Review alone does not authorize edits.
 - "Use instructions-audit on this repository's AGENTS.md and skills."
 - "Use expense-receipt-inventory with this export to inventory last year's vehicle repairs."
 - "Use github-wrapped for USERNAME for YEAR."
-- "Use country-prayer-sheet to make an A4 prayer sheet for Nepal."
+- "Use country-prayer-sheet to make an A4 prayer sheet for Nepal, starting with Operation World and local church sources."
 - "Use windows-android-emulator to troubleshoot boot on Windows."
 
 ## Attribution

@@ -1,6 +1,6 @@
 ---
 name: country-prayer-sheet
-description: Create a single-page printable PDF prayer sheet for a country or people group, with sourced prayer points and respectfully selected, credited photographs of both key landmarks and people. Use for country prayer guides, missions handouts and people-group prayer sheets.
+description: Create a single-page printable PDF prayer sheet for a country or people group, researching Operation World and local Christian sources for specific church and mission prayer priorities, with credited landmark and people photographs. Use for country prayer guides, missions handouts and people-group prayer sheets.
 ---
 
 # Country or people-group prayer sheet
@@ -24,26 +24,105 @@ Do not upload user material or publish the sheet without authorization.
 
 ## Research before writing
 
-Read a small set of credible sources, prioritizing official statistics, UN agencies,
-established humanitarian organizations, local reporting and local/community voices.
-Verify place names and landmark locations. Use mission or church sources for
-Christian context, label their perspective, and corroborate sensitive claims.
-Search snippets and AI summaries are leads, not verified evidence.
+### Start with Operation World, then listen locally
 
-Collect a few useful facts: location, languages, cultural strengths, and current
-needs relevant to prayer. Date statistics and time-sensitive claims; do not present
-old estimates as current. Avoid unnecessary precision, unsupported religion
-percentages, sweeping persecution claims or claims that a whole group shares one
-religion. Explain material uncertainty or omit an unsupported claim.
+Use [Operation World (OW)](https://operationworld.org/) as an initial/default
+discovery source. Find the relevant full country profile and associated calendar
+entries; read the deeper themes, including "More" sections, not only the daily
+paragraph or statistics. For a people group, distinguish group-specific evidence
+from the surrounding country's profile. If OW is unavailable or lacks the group,
+state that gap and continue with credible local church, Bible society, seminary
+or mission sources rather than blocking useful work.
 
-Write a short introduction, two or three contextual facts, and four to six specific
-prayer points. Balance gratitude and community strengths with needs such as peace,
-health, livelihoods, education, welcome for displaced people, and local churches.
-Connect each factual premise to a source marker; distinguish prayerful hopes from
-reported facts. Respect people's dignity and religious freedom; do not frame a
-culture or religion as an enemy, portray everyone as helpless, or identify vulnerable
-individuals or congregations. Do not infer the user's beliefs from the request.
-Use scripture references if useful; quote only text with appropriate reuse rights.
+OW's [ethos](https://operationworld.org/what-we-do/ethos-of-ow/) offers a useful
+high-level approach: connect evidence to prayer, listen to local as well as global
+perspectives, notice long-term needs and put the local church at the center.
+Its evangelical perspective is a source perspective, not a neutral description
+of all Christians. Read local church voices to support, qualify or correct it:
+national/local church bodies, local Christian leaders, seminaries, Bible societies
+and locally led ministries, including sources in local languages where feasible.
+Attribute ministry self-reports; one network does not represent a whole country.
+Corroborate sensitive claims rather than repeating one source's judgment.
+Use official statistics, credible reporting and humanitarian sources to check
+demographics, public affairs and social needs. Search snippets and AI summaries
+are leads, not verified evidence. Verify place names and landmark locations.
+
+### Identify the realities behind the prayers
+
+Keep brief research notes with source links, publication/data dates, relevant
+place/group, uncertainty and the concrete prayer response each finding suggests.
+Investigate these areas where evidence is available, without forcing every area
+onto the page:
+
+- **Church life:** Christian traditions and religious setting; signs of growth,
+  faithfulness or service; geographic/community differences and evidenced challenges.
+- **Local ministry:** leadership formation, discipleship, theological training,
+  locally meaningful worship/witness and partnerships led by local Christians.
+- **Gospel and Scripture access:** supported language/people-group distinctions,
+  Bible translation and use, accessible media, and communities with limited access
+  to Christian witness. Verify current project status before claiming a need remains.
+- **Community life:** cultural strengths, students, families, livelihoods, displaced
+  people and other locally evidenced concerns; how churches serve their neighbors.
+
+Date statistics and time-sensitive claims; a recent retrieval date is not a data
+date. OW's [FAQ](https://operationworld.org/what-we-do/faq/) explains that the site
+is not updated in real time. Some pages attribute material to *Operation World*,
+7th edition (2010), and *Pray for the World* (2015), even alongside newer material.
+Treat historical/undated counts, percentages and project descriptions as leads:
+verify them, explicitly date/qualify them, or omit them. Do not blend dates.
+
+Keep Christian affiliation, evangelical share, and unreached/evangelized or
+gospel-access classifications distinct. Retain the source's definition, denominator,
+geographic scope and date for any figure/classification used; do not infer one
+from another or equate low evangelical share with absence of Christians. If page
+extraction loses statistic labels, verify them in the original rendering or another
+reliable source; never guess what an isolated percentage means. Avoid unsupported
+religion percentages, sweeping persecution claims or claims that a whole group
+shares one religion. Explain material uncertainty or omit an unsupported claim.
+
+### Write an original, country-specific sheet
+
+Write a short introduction, two or three contextual facts, a compact **Church &
+faith** context block, and four to six prayer points. The context block should
+explain the relevant Christian/religious setting with source markers and dates,
+not require numerical statistics. For the default Christian sheet, give substantive
+space to several distinct, researched church and mission priorities, not just one
+generic church prayer after a list of social concerns. Select the most important
+themes within the page budget rather than a fixed category quota. Include gratitude
+and compassionate social needs alongside them; adapt to the requested faith tradition.
+
+Turn each selected reality into a specific prayer response: who or which community,
+what opportunity/challenge, and what to ask God for. Connect factual premises to
+source markers; distinguish prayerful hopes from reported facts. Favor durable
+priorities without freezing old situations in the present. If evidence is thin,
+state the gap rather than inventing specificity.
+
+For example, the Thailand-based [MVT Bible Institute](https://mvthailand.org/bible-institute/)
+describes a training model in which leaders continue serving their home churches
+(institutional self-report, undated; accessed 15 December 2026). An original prayer:
+"For leaders balancing ministry and study in MVT's network, ask God for patient
+mentors and time to put their learning into practice with their congregations."
+This is more grounded than "Bless Thailand's leaders"; it does not assert a
+nationwide shortage or a current headcount. Recheck the source when using the example.
+
+Before layout, apply a **country-name-swap check**: if changing the name would leave
+most prayers equally applicable anywhere, revisit the research and rewrite. Check
+that the selected church/mission priorities reflect the actual groups, languages,
+local Christian voices or ministry realities found, not decorative place names.
+
+Respect people's dignity and religious freedom; do not frame a culture or religion
+as an enemy, portray everyone as helpless, or identify vulnerable individuals or
+congregations. Do not infer the user's beliefs from the request. Use scripture
+references if useful; quote only text with appropriate reuse rights.
+
+Use OW for discovery and its high-level evidence-to-prayer approach, not copied
+prose, close paraphrases or a mechanical recreation of its selected points/order.
+Write independently from the checked evidence and cite the sources actually used.
+Attribution is not permission: consult OW's [terms](https://operationworld.org/terms/)
+for any requested excerpts, translations or republication and obtain permission
+where needed. Limited print permissions do not automatically authorize a distributed
+PDF or online reuse. Do not copy OW maps, photos or other assets under a blanket
+assumption of permission; obtain images under the verified rights below.
 
 Aim for about 300-450 words including captions and credits, shortening as needed.
 Provide compact, human-readable source names and dates on the page, with clickable
@@ -138,9 +217,11 @@ Inspect the saved PDF with available PDF tooling, not just the HTML:
    Verify both distinct photographs appear, captions match, faces and landmarks
    are not awkwardly clipped, text has no missing glyphs, and nothing overlaps
    or crosses the margins. Check grayscale readability as well as color.
-3. Check that the introduction, all prayer points, preparation date, source links
-   and image credits survived export. Confirm there are no placeholders, broken
-   images, browser headers/footers or unintended blank pages.
+3. Check that the introduction, Church & faith context, specific church/mission
+   priorities, all prayer points, preparation date, source links and image credits
+   survived export. Reapply the country-name-swap check; do not let layout edits
+   erase the substance. Confirm there are no placeholders, broken images, browser
+   headers/footers or unintended blank pages.
 4. If it overflows, shorten copy or simplify spacing/image layout and export again.
    Do not force one page with hidden/clipped overflow, by deleting required image
    types/credits, or by shrinking below the font minimums. Recheck the new PDF.
