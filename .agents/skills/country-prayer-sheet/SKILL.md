@@ -92,18 +92,30 @@ themes within the page budget rather than a fixed category quota. Include gratit
 and compassionate social needs alongside them; adapt to the requested faith tradition.
 
 Turn each selected reality into a specific prayer response: who or which community,
-what opportunity/challenge, and what to ask God for. Connect factual premises to
-source markers; distinguish prayerful hopes from reported facts. Favor durable
-priorities without freezing old situations in the present. If evidence is thin,
-state the gap rather than inventing specificity.
+what opportunity/challenge, and what to ask God for. **Lead with the prayer,
+thanksgiving or concrete need, not a narrated research finding.** Avoid openings
+such as "Operation World highlights...", "The Bible Society describes..." or
+"UNICEF prioritizes...". Sources support the point; they are not its subject.
+Name a local ministry when it genuinely sharpens the prayer's focus, as the
+beneficiary or participant rather than merely the reporting organization. Keep
+the introduction and context equally direct, without research-report scaffolding.
 
-For example, the Thailand-based [MVT Bible Institute](https://mvthailand.org/bible-institute/)
-describes a training model in which leaders continue serving their home churches
-(institutional self-report, undated; accessed 15 December 2026). An original prayer:
-"For leaders balancing ministry and study in MVT's network, ask God for patient
-mentors and time to put their learning into practice with their congregations."
-This is more grounded than "Bless Thailand's leaders"; it does not assert a
-nationwide shortage or a current headcount. Recheck the source when using the example.
+Put short reference markers after the relevant sentence or prayer point. Put source
+names, links, publication/data/access dates and necessary self-report or coverage
+limitations in the end references/notes. Keep material qualifications beside a
+factual claim when moving them entirely to the end would mislead. Distinguish
+prayerful hopes from reported facts; favor durable priorities without freezing old
+situations in the present. If evidence is thin, state the gap rather than inventing
+specificity.
+
+**Original prayer-first example:** "Pray for leaders balancing ministry and study
+in MVT's network to have patient mentors and time to put their learning into
+practice with their congregations. [1]"
+
+**End reference [1]:** [MVT Bible Institute, Thailand](https://mvthailand.org/bible-institute/),
+institutional self-report of training while serving home churches; undated,
+accessed 15 December 2026. Scope: MVT's model, not evidence of a nationwide shortage,
+current headcount or independently verified outcomes. Recheck when using the example.
 
 Before layout, apply a **country-name-swap check**: if changing the name would leave
 most prayers equally applicable anywhere, revisit the research and rewrite. Check
@@ -125,10 +137,10 @@ PDF or online reuse. Do not copy OW maps, photos or other assets under a blanket
 assumption of permission; obtain images under the verified rights below.
 
 Aim for about 300-450 words including captions and credits, shortening as needed.
-Provide compact, human-readable source names and dates on the page, with clickable
-links to the actual pages read. Include the sheet's preparation date and the
-date/basis of any current-affairs statement. Do not hide all evidence in a companion
-file, QR code or chat message.
+Provide a compact end reference section on the page with human-readable source
+names, dates, relevant limitations and clickable links to the actual pages read.
+Include the sheet's preparation date and the date/basis of any current-affairs
+statement. Do not hide all evidence in a companion file, QR code or chat message.
 
 ## Select and verify both image types
 
@@ -219,9 +231,10 @@ Inspect the saved PDF with available PDF tooling, not just the HTML:
    or crosses the margins. Check grayscale readability as well as color.
 3. Check that the introduction, Church & faith context, specific church/mission
    priorities, all prayer points, preparation date, source links and image credits
-   survived export. Reapply the country-name-swap check; do not let layout edits
-   erase the substance. Confirm there are no placeholders, broken images, browser
-   headers/footers or unintended blank pages.
+   survived export. Reapply the country-name-swap check and check that points lead
+   with prayer/thanksgiving/need, with references afterwards rather than source-led
+   narration; do not let layout edits erase the substance. Confirm there are no
+   placeholders, broken images, browser headers/footers or unintended blank pages.
 4. If it overflows, shorten copy or simplify spacing/image layout and export again.
    Do not force one page with hidden/clipped overflow, by deleting required image
    types/credits, or by shrinking below the font minimums. Recheck the new PDF.
