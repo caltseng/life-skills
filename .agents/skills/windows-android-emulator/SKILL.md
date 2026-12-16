@@ -23,13 +23,14 @@ features or access accounts.
 
 1. Find `cmdline-tools;latest` in Google's
    [repository metadata](https://dl.google.com/android/repository/repository2-1.xml).
-   Use its Windows archive's size, relative URL and checksum type/value. Resolve
-   the URL against Google's Android repository; don't pin a release URL.
+   Use the Windows archive's size and checksum; resolve its relative URL against
+   Google's Android repository rather than pinning a release.
 2. Get approval before accepting [SDK terms](https://developer.android.com/studio/terms)
    or downloading tools or images. Don't silently accept licenses.
-3. Before extracting, require a nonempty checksum and match it using the metadata's
-   algorithm. Stop on missing metadata, unsupported algorithms or a mismatch.
-   PowerShell XML checksum content can be a string or `.InnerText`.
+3. Before extracting, verify the checksum. Use its declared algorithm, or SHA-1
+   for this schema's untyped checksum. Stop on missing metadata, unsupported
+   algorithms or mismatch. PowerShell XML checksum content can be a string or
+   `.InnerText`.
 4. Use a verified SDK root (commonly `$env:LOCALAPPDATA\Android\Sdk`). Place
    `bin` directly under `cmdline-tools\latest`. Prefer full executable paths;
    if needed set `ANDROID_HOME` and `ANDROID_SDK_ROOT` to that root for the current
