@@ -22,125 +22,27 @@ Use A4 when requested or established by the user's locale. Keep working files in
 the user's output location or session artifacts, not in this skill's directory.
 Do not upload user material or publish the sheet without authorization.
 
-## Research before writing
+## Research and write the content
 
-### Start with Operation World, then listen locally
-
-Use [Operation World (OW)](https://operationworld.org/) as an initial/default
-discovery source. Find the relevant full country profile and associated calendar
-entries; read the deeper themes, including "More" sections, not only the daily
-paragraph or statistics. For a people group, distinguish group-specific evidence
-from the surrounding country's profile. If OW is unavailable or lacks the group,
-state that gap and continue with credible local church, Bible society, seminary
-or mission sources rather than blocking useful work.
-
-OW's [ethos](https://operationworld.org/what-we-do/ethos-of-ow/) offers a useful
-high-level approach: connect evidence to prayer, listen to local as well as global
-perspectives, notice long-term needs and put the local church at the center.
-Its evangelical perspective is a source perspective, not a neutral description
-of all Christians. Read local church voices to support, qualify or correct it:
-national/local church bodies, local Christian leaders, seminaries, Bible societies
-and locally led ministries, including sources in local languages where feasible.
-Attribute ministry self-reports; one network does not represent a whole country.
-Corroborate sensitive claims rather than repeating one source's judgment.
-Use official statistics, credible reporting and humanitarian sources to check
-demographics, public affairs and social needs. Search snippets and AI summaries
-are leads, not verified evidence. Verify place names and landmark locations.
-
-### Identify the realities behind the prayers
-
-Keep brief research notes with source links, publication/data dates, relevant
-place/group, uncertainty and the concrete prayer response each finding suggests.
-Investigate these areas where evidence is available, without forcing every area
-onto the page:
-
-- **Church life:** Christian traditions and religious setting; signs of growth,
-  faithfulness or service; geographic/community differences and evidenced challenges.
-- **Local ministry:** leadership formation, discipleship, theological training,
-  locally meaningful worship/witness and partnerships led by local Christians.
-- **Gospel and Scripture access:** supported language/people-group distinctions,
-  Bible translation and use, accessible media, and communities with limited access
-  to Christian witness. Verify current project status before claiming a need remains.
-- **Community life:** cultural strengths, students, families, livelihoods, displaced
-  people and other locally evidenced concerns; how churches serve their neighbors.
-
-Date statistics and time-sensitive claims; a recent retrieval date is not a data
-date. OW's [FAQ](https://operationworld.org/what-we-do/faq/) explains that the site
-is not updated in real time. Some pages attribute material to *Operation World*,
-7th edition (2010), and *Pray for the World* (2015), even alongside newer material.
-Treat historical/undated counts, percentages and project descriptions as leads:
-verify them, explicitly date/qualify them, or omit them. Do not blend dates.
-
-Keep Christian affiliation, evangelical share, and unreached/evangelized or
-gospel-access classifications distinct. Retain the source's definition, denominator,
-geographic scope and date for any figure/classification used; do not infer one
-from another or equate low evangelical share with absence of Christians. If page
-extraction loses statistic labels, verify them in the original rendering or another
-reliable source; never guess what an isolated percentage means. Avoid unsupported
-religion percentages, sweeping persecution claims or claims that a whole group
-shares one religion. Explain material uncertainty or omit an unsupported claim.
-
-### Write an original, country-specific sheet
+Follow the [research method](references/research-method.md): Operation World
+discovery and its dating/rights limits, local Christian voices, the realities
+behind the prayers, distinct definitions, prayer-first writing with references
+afterward and the country-name-swap check.
 
 Write a short introduction, two or three contextual facts, a compact **Church &
 faith** context block, and four to six prayer points. The context block should
 explain the relevant Christian/religious setting with source markers and dates,
-not require numerical statistics. For the default Christian sheet, give substantive
-space to several distinct, researched church and mission priorities, not just one
-generic church prayer after a list of social concerns. Select the most important
-themes within the page budget rather than a fixed category quota. Include gratitude
-and compassionate social needs alongside them; adapt to the requested faith tradition.
-
-Turn each selected reality into a specific prayer response: who or which community,
-what opportunity/challenge, and what to ask God for. **Lead with the prayer,
-thanksgiving or concrete need, not a narrated research finding.** Avoid openings
-such as "Operation World highlights...", "The Bible Society describes..." or
-"UNICEF prioritizes...". Sources support the point; they are not its subject.
-Name a local ministry when it genuinely sharpens the prayer's focus, as the
-beneficiary or participant rather than merely the reporting organization. Keep
-the introduction and context equally direct, without research-report scaffolding.
-
-Put short reference markers after the relevant sentence or prayer point. Put source
-names, links, publication/data/access dates and necessary self-report or coverage
-limitations in the end references/notes. Keep material qualifications beside a
-factual claim when moving them entirely to the end would mislead. Distinguish
-prayerful hopes from reported facts; favor durable priorities without freezing old
-situations in the present. If evidence is thin, state the gap rather than inventing
-specificity.
-
-**Original prayer-first example:** "Pray for leaders balancing ministry and study
-in MVT's network to have patient mentors and time to put their learning into
-practice with their congregations. [1]"
-
-**End reference [1]:** [MVT Bible Institute, Thailand](https://mvthailand.org/bible-institute/),
-institutional self-report of training while serving home churches; undated,
-accessed 15 December 2026. Scope: MVT's model, not evidence of a nationwide shortage,
-current headcount or independently verified outcomes. Recheck when using the example.
-
-Before layout, apply a **country-name-swap check**: if changing the name would leave
-most prayers equally applicable anywhere, revisit the research and rewrite. Check
-that the selected church/mission priorities reflect the actual groups, languages,
-local Christian voices or ministry realities found, not decorative place names.
-
-Respect people's dignity and religious freedom; do not frame a culture or religion
-as an enemy, portray everyone as helpless, or identify vulnerable individuals or
-congregations. Do not infer the user's beliefs from the request. Use scripture
-references if useful; quote only text with appropriate reuse rights.
-
-Use OW for discovery and its high-level evidence-to-prayer approach, not copied
-prose, close paraphrases or a mechanical recreation of its selected points/order.
-Write independently from the checked evidence and cite the sources actually used.
-Attribution is not permission: consult OW's [terms](https://operationworld.org/terms/)
-for any requested excerpts, translations or republication and obtain permission
-where needed. Limited print permissions do not automatically authorize a distributed
-PDF or online reuse. Do not copy OW maps, photos or other assets under a blanket
-assumption of permission; obtain images under the verified rights below.
+not require numerical statistics. Select the most important themes within the
+page budget; adapt to the requested faith tradition. Keep the introduction and
+context as direct as the prayers, without research-report scaffolding. Use
+scripture references if useful; quote only text with appropriate reuse rights.
 
 Aim for about 300-450 words including captions and credits, shortening as needed.
 Provide a compact end reference section on the page with human-readable source
-names, dates, relevant limitations and clickable links to the actual pages read.
-Include the sheet's preparation date and the date/basis of any current-affairs
-statement. Do not hide all evidence in a companion file, QR code or chat message.
+names, publication/data/access dates, relevant limitations and clickable links to
+the actual pages read. Include the sheet's preparation date and the date/basis of
+any current-affairs statement. Do not hide all evidence in a companion file, QR
+code or chat message.
 
 ## Select and verify both image types
 
