@@ -11,8 +11,7 @@ features or access accounts.
 
 ## Inspect the host
 
-- Confirm the task, install location, download/storage budget and whether the
-  visible emulator must outlive the session.
+- Confirm the task, install location, download/storage budget and emulator lifetime.
 - Check actual executables under `JAVA_HOME`, `ANDROID_HOME`, PATH and authorized
   install locations. Verify Java's version against the selected tools'
   requirements. Reuse a suitable SDK and AVD.
@@ -44,7 +43,7 @@ features or access accounts.
    ```
 
    Use verified paths for `$android` and `$sdk`. Install `emulator` and the
-   selected image too, checking each exit code. Use `--no-metrics` where supported.
+   selected image, checking exit codes. Use `--no-metrics` where supported.
 
 ## Configure and launch the AVD
 
@@ -55,9 +54,10 @@ features or access accounts.
 - Inspect the selected AVD's `config.ini`. Leave host headroom rather than fixing
   a universal CPU/RAM allocation. For host typing, set `hw.keyboard=yes` if
   needed, only while the AVD is stopped.
-- Select an unused port and keep its matching serial explicit for device commands.
-  If the emulator must outlive the session, use the host's authorized persistent
-  process launcher. Record the AVD, PID and serial; avoid duplicate instances.
+- Choose an even console port in the [supported range](https://developer.android.com/studio/run/emulator-commandline#common).
+  Ensure both it and the next port (for ADB) are free. Use the matching serial
+  for device commands. Use an authorized persistent launcher if the emulator
+  must outlive the session. Record the AVD, PID and serial; avoid duplicate instances.
 
 With the verified `$sdk` root, selected `$avd` name and unused `$port`:
 
@@ -68,11 +68,13 @@ $serial = "emulator-$port"
 $emulatorArguments = @('-avd', $avd, '-port', $port, '-gpu', 'auto')
 ```
 
+Before launch, run `adb start-server` and check its exit code. In Windows
+PowerShell 5.1, `$ErrorActionPreference='Stop'` can make benign native stderr
+terminate the call. Scope any adjustment narrowly, retain diagnostics and
+restore preferences.
+
 ## Verify boot, packages and interaction
 
-Start `adb start-server` and check its exit code. In Windows PowerShell 5.1,
-`$ErrorActionPreference='Stop'` can make benign native stderr terminate the call.
-Scope any adjustment narrowly, retain diagnostics and restore preferences.
 Poll at modest intervals with a deadline that also bounds each probe:
 
 ```powershell
@@ -83,8 +85,7 @@ $bootExitCode = $LASTEXITCODE
 Capture stdout separately from stderr. Require exit code `0` and trimmed stdout
 `1`; report the last state on timeout. Confirm the intended serial is online
 with `adb devices -l`. For Play Store presence, require a successful
-`adb -s <serial> shell pm path <play-store-package>` for the image's store
-package ID, with a `package:` path in stdout.
+`adb -s <serial> shell pm path <play-store-package>` and a `package:` path in stdout.
 
 Check responsive navigation and system/app "isn't responding" dialogs separately
 from boot. Verify focus and real host-keyboard entry in the intended field with
