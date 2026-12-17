@@ -15,7 +15,9 @@ accurate, useful and short. The best fix is often deletion.
   - field, flag, endpoint, constant or test listings the code already defines;
   - walkthroughs of what the code does line by line;
   - history of finished work, changelogs inside guides, and "previously" notes;
-  - the same policy repeated across several files instead of linked once.
+  - the same policy repeated across several files instead of linked once;
+  - research, review or verification stamps and extra dates in reader-facing docs
+    (see [UI copy](ui.md#user-facing-copy)).
 - **Quality.** Unclear or padded sentences, wrong audience, broken or absolute links
   where relative links work, and headings that do not match content.
 

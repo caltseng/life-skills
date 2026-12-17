@@ -40,8 +40,8 @@ scripture references if useful; quote only text with appropriate reuse rights.
 Aim for about 300-450 words including captions and credits, shortening as needed.
 Provide a compact end reference section on the page with human-readable source
 names, publication/data/access dates, relevant limitations and clickable links to
-the actual pages read. Include the sheet's preparation date and the date/basis of
-any current-affairs statement. Do not hide all evidence in a companion file, QR
+the actual pages read. Give the sheet one plain "Last updated" date and the date/basis
+of any current-affairs statement. Do not hide all evidence in a companion file, QR
 code or chat message.
 
 ## Select and verify both image types
@@ -132,7 +132,7 @@ Inspect the saved PDF with available PDF tooling, not just the HTML:
    are not awkwardly clipped, text has no missing glyphs, and nothing overlaps
    or crosses the margins. Check grayscale readability as well as color.
 3. Check that the introduction, Church & faith context, specific church/mission
-   priorities, all prayer points, preparation date, source links and image credits
+   priorities, all prayer points, "Last updated" date, source links and image credits
    survived export. Reapply the country-name-swap check and check that points lead
    with prayer/thanksgiving/need, with references afterwards rather than source-led
    narration; do not let layout edits erase the substance. Confirm there are no
