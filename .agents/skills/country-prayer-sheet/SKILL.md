@@ -132,7 +132,7 @@ Inspect the saved PDF with available PDF tooling, not just the HTML:
    are not awkwardly clipped, text has no missing glyphs, and nothing overlaps
    or crosses the margins. Check grayscale readability as well as color.
 3. Check that the introduction, Church & faith context, specific church/mission
-   priorities, all prayer points, preparation date, source links and image credits
+   priorities, all prayer points, "Last updated" date, source links and image credits
    survived export. Reapply the country-name-swap check and check that points lead
    with prayer/thanksgiving/need, with references afterwards rather than source-led
    narration; do not let layout edits erase the substance. Confirm there are no
