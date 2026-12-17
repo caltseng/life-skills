@@ -40,8 +40,8 @@ scripture references if useful; quote only text with appropriate reuse rights.
 Aim for about 300-450 words including captions and credits, shortening as needed.
 Provide a compact end reference section on the page with human-readable source
 names, publication/data/access dates, relevant limitations and clickable links to
-the actual pages read. Include the sheet's preparation date and the date/basis of
-any current-affairs statement. Do not hide all evidence in a companion file, QR
+the actual pages read. Give the sheet one plain "Last updated" date and the date/basis
+of any current-affairs statement. Do not hide all evidence in a companion file, QR
 code or chat message.
 
 ## Select and verify both image types

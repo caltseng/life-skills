@@ -40,7 +40,9 @@ the code they describe to judge accuracy and what an agent could discover itself
   leaving a one-line pointer.
 - **Memory and history.** Changelogs, past incidents, "previously" notes, session logs
   and personal preferences in shared instructions. Remove them or move them to the
-  runtime's memory feature or project docs.
+  runtime's memory feature or project docs. Also flag instructions to publish
+  research, review or verification stamps or method notes in user-facing output
+  (see [UI copy](../pr-review/reviewers/ui.md#user-facing-copy)).
 - **Missing gotchas.** Always-on files should spend most of their words on what an
   agent cannot infer: build or test quirks, generated files, surprising conventions,
   environment traps. Look for such traps in the code and recent fixes; report gaps that
