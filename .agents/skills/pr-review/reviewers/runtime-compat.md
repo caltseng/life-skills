@@ -14,10 +14,11 @@ the one that wrote them.
   `.agents/skills/<name>/SKILL.md` files directly.
 - **Instruction loading.** Check Claude Code's `CLAUDE.md`/`AGENTS.md`
   precedence in the target setup. In fallback mode, project `CLAUDE.md` takes
-  precedence over `AGENTS.md`. If `CLAUDE.md` exists, start it with `@AGENTS.md`
-  to load the shared guidance; if it does not, verify `AGENTS.md` fallback is
-  active or document how to load it explicitly. Verify against each runtime's
-  current documentation rather than assuming.
+  precedence over `AGENTS.md`. If the setup loads `CLAUDE.md` and honors imports,
+  import the root `AGENTS.md` from it (`@AGENTS.md` from the root `CLAUDE.md`,
+  or `@../AGENTS.md` from `.claude/CLAUDE.md`). Verify that the pointer loads
+  through the import or fallback; otherwise document an explicit read where
+  permitted. Verify against each runtime's current documentation.
 - **Frontmatter.** Skill files use only fields every supported runtime accepts, such as
   `name` and `description`. Runtime-only keys, tool allowlists or model settings are
   findings unless the repository targets only that runtime.
