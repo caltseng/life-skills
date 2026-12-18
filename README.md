@@ -13,17 +13,19 @@ Reusable agent skills for evidence-based workflows:
 
 ## Install and use
 
-Copy the desired skill folders, including their `SKILL.md` files, into your
-repository's skill directory:
+To install skills in another repository or for personal use, copy the desired
+skill folders, including their `SKILL.md` files, to one of these locations:
 
-| Agent | Repository directory |
-| --- | --- |
-| [OpenAI Codex](https://developers.openai.com/codex/skills) and [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.agents/skills/` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` |
+| Agent | Repository directory | Personal directory |
+| --- | --- | --- |
+| [OpenAI Codex](https://developers.openai.com/codex/skills) | `.agents/skills/` | `~/.agents/skills/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.agents/skills/` | `~/.agents/skills/` where local personal skills are available |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` |
 
-One copy in `.agents/skills/` serves both Codex and Copilot; no separate
-`.github/skills/` copy is needed. For personal skills, both also support
-`~/.agents/skills/` where local personal skills are available.
+This repository maintains one copy in `.agents/skills/`. Codex and Copilot
+discover it there. For Claude Code, use the pointer in [AGENTS.md](AGENTS.md)
+to read skills directly. If your setup does not load `AGENTS.md`, ask Claude
+Code to read it explicitly rather than adding a second copy of the skills.
 
 Install `pr-review`, `complexity-killer`, `performance-review` and `instructions-audit`
 together as siblings so their relative links work. The other skills can be installed

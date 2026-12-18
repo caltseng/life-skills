@@ -37,7 +37,9 @@ the code they describe to judge accuracy and what an agent could discover itself
   genuinely non-obvious.
 - **Everything upfront.** Large always-on files or long skills carrying procedures
   needed only sometimes. Move them into skills or reference files loaded on demand,
-  leaving a one-line pointer.
+  leaving a one-line pointer. For skills shared with Claude Code, prefer a pointer
+  in `AGENTS.md` to read matching `.agents/skills/<name>/SKILL.md` files directly
+  over maintaining a second copy. Check that Claude Code loads the pointer.
 - **Memory and history.** Changelogs, past incidents, "previously" notes, session logs
   and personal preferences in shared instructions. Remove them or move them to the
   runtime's memory feature or project docs. Also flag instructions to publish

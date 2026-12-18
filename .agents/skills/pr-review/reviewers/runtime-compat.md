@@ -1,16 +1,23 @@
 # AI runtime compatibility reviewer
 
 Check that agent instructions, skills and prompts in the pinned scope work in any
-agent runtime, especially GitHub Copilot and OpenAI Codex, not only the one that
-wrote them.
+agent runtime, especially GitHub Copilot, OpenAI Codex and Claude Code, not only
+the one that wrote them.
 
 ## Check
 
 - **Locations.** Skills live where each supported runtime looks for them, or the
   repository documents how to install them there. One copy in `.agents/skills/`
   serves both Codex and Copilot; don't require separate copies for them. Claude
-  Code uses `.claude/skills/`; repository-wide guidance belongs in `AGENTS.md`.
-  Verify against each runtime's current documentation rather than assuming.
+  Code discovers project skills in `.claude/skills/`; instead of duplicating
+  shared skills there, add a pointer in `AGENTS.md` to read matching
+  `.agents/skills/<name>/SKILL.md` files directly.
+- **Instruction loading.** Check Claude Code's `CLAUDE.md`/`AGENTS.md`
+  precedence in the target setup. In fallback mode, project `CLAUDE.md` takes
+  precedence over `AGENTS.md`. If `CLAUDE.md` exists, start it with `@AGENTS.md`
+  to load the shared guidance; if it does not, verify `AGENTS.md` fallback is
+  active or document how to load it explicitly. Verify against each runtime's
+  current documentation rather than assuming.
 - **Frontmatter.** Skill files use only fields every supported runtime accepts, such as
   `name` and `description`. Runtime-only keys, tool allowlists or model settings are
   findings unless the repository targets only that runtime.
