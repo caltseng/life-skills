@@ -3,7 +3,7 @@
 Keep changes focused on the requested reusable skills or their documentation.
 Preserve unrelated work and validate the changes with applicable focused checks.
 
-Before starting a task, check `.agents/skills/<name>/SKILL.md` for a matching skill and follow it; if your runtime does not discover it automatically, read it directly.
+- Before starting a task, check for a matching skill in `.agents/skills/<name>/SKILL.md` and follow it; if your runtime does not discover repo skills automatically, read the matching file directly.
 
 ## Check-in policy
 
