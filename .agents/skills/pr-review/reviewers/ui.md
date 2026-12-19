@@ -51,11 +51,11 @@ Model identifiers and comparisons, rejected transcription hypotheses or hallucin
 alignment methodology, audio packet/timestamp preservation claims, editing parameters
 and engineering QA notes generally belong in developer records, not public copy.
 So do research, review or verification stamps ("checked", "researched", "reviewed",
-"review due"), multiple dates and review-status notes: show at most one plain
-`Last updated <date>` when a date helps readers. Judge relevance in context: retain
-actionable limitations, warnings, uncertainty and required disclosures that affect
-how people use or trust the result. Rewrite those
-in audience terms rather than hiding them to make copy sound polished.
+"review due"), multiple dates, review-status notes and verification-status disclaimers
+("not independently verified", "unverified", "AI-checked", "pending review"). Show at
+most one plain `Last updated <date>` when a date helps readers. Keep actionable warnings
+and required disclosures. Retain uncertainty or other limitations only if they change
+how the audience uses the content, and state them in audience terms.
 
 For example:
 
@@ -65,6 +65,8 @@ For example:
 - **Content-focused:** "A reflection on pure religion: caring for others and keeping
   oneself unpolluted, set beside a quiet lakeshore fire."
   If relevant to using the video, add: "Lyric highlighting may be slightly out of sync."
+- **Verification-status disclaimer (Word Made Fire):**
+  "Recording wording and translation have not been independently verified."
 - **Process stamps:** "Church context checked 15 Dec 2026." / "Researched 10 Dec
   2026 · Last reviewed 10 Dec 2026" becomes "Last updated 15 Dec 2026".
 
