@@ -52,4 +52,4 @@ Review alone does not authorize edits.
 The complexity-killer and original pr-review skills were adapted from
 [caltseng/phalanx](https://github.com/caltseng/phalanx/tree/9c466a5dad496603a37eab64642e366181320c3b/.agents/skills)
 at commit `9c466a5dad496603a37eab64642e366181320c3b`. All review skills are
-repository-neutral; historical performance examples are illustrations, not dependencies.
+repository-neutral.
