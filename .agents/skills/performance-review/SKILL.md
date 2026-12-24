@@ -94,31 +94,3 @@ remain, say so and record the scoped paths and evidence limits honestly.
 
 Review alone grants no edit, approval or merge authority and bypasses no repository
 checks.
-
-## Illustrative history, not requirements
-
-These examples illustrate the method; their repositories, paths, tools and budgets
-are not dependencies or requirements for adopting it:
-
-- [caltseng/phalanx#389](https://github.com/caltseng/phalanx/pull/389) moved the
-  server check to store open and set connection `lock_timeout`, combined a
-  restore-fence/ledger query, and retained schema validation and the shared schema
-  lock before `BEGIN`. A no-op read test bounds statement count: count round trips
-  and move genuine lifetime invariants, without mistaking statement count for
-  measured latency.
-- [caltseng/phalanx#358](https://github.com/caltseng/phalanx/pull/358) removed
-  reflection-based response projection, encoded keyed responses once and replayed
-  stored receipt bytes without decoding/re-encoding. Tests count encoding and
-  compare first/replay bytes; historical digest and fresh finalization are preserved:
-  eliminated repeated work is not a measured latency speedup.
-- [caltseng/churchtree#148](https://github.com/caltseng/churchtree/pull/148) moved
-  gradient creation outside frame callbacks, memoized file hashes with mtime/size
-  stamps and deferred covers through an existing observer. Tests cover first-view
-  image bytes and subsequent cover loading; covers explicitly require JavaScript.
-  Payload bytes are not loading latency; assess cache freshness and do not silently
-  weaken approved motion or fallback requirements.
-- [caltseng/churchtree#144](https://github.com/caltseng/churchtree/pull/144) keyed
-  browser caching by locked Playwright version, OS and architecture without restore
-  fallback, still verified installation and preserved failing budget gates.
-  Cheaper warm setup did not establish a faster whole job; include restore/save
-  and post-job time before claiming an end-to-end improvement.
