@@ -77,18 +77,17 @@ and keep unverified opportunities separate.
 
 ## Report actionable findings
 
-For each supported finding, provide:
+Use the caller's format when supplied; otherwise use the
+[shared finding format](../pr-review/reviewers/finding-format.md). Include these
+lens-specific details in each finding:
 
-- Exact `path:line` or range at the inspected revision, the affected entry path,
-  workload and scale.
-- Cost mechanism and evidence, labeled measured or structurally proven, with
-  latency/throughput/resource impact and material uncertainty.
-- The simplest correction, behavior and safeguards preserved, and focused
-  validation that would expose the regression or verify the improvement.
+- **Workload and scale:** describe the workload on the affected path and its observed
+  or supported scale.
+- **Cost evidence:** label the cost as measured or structurally proven, and state the
+  latency, throughput or resource impact supported by the evidence.
 
-Rank by actual impact using the adopting repository's severity rules. When a caller
-such as pr-review supplies a finding format, report in that format instead and
-combine shared causes rather than duplicating findings. Keep suspected opportunities
+Rank by actual impact using the adopting repository's severity rules and combine
+shared causes rather than duplicating findings. Keep suspected opportunities
 separate; unsupported micro-optimization is not a blocker. If no material findings
 remain, say so and record the scoped paths and evidence limits honestly.
 
