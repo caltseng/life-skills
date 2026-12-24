@@ -81,10 +81,11 @@ say so without padding the output with cosmetic suggestions.
 
 ## Simplify only within authorization
 
-Auditing alone does not authorize implementation, broad refactors, weaker safeguards or
-product behavior changes. For an audit-only request, stop at findings. If the governing
-request authorizes remediation, address supported findings in small, coherent changes;
-surface decisions outside that authority instead of silently choosing a new contract.
+Review alone does not authorize edits, approvals or merges, or waive repository review and delivery rules.
+
+If the governing request authorizes remediation, address supported findings in small,
+coherent changes; surface decisions outside that authority instead of silently choosing
+a new contract.
 
 Reuse existing mechanisms and remove obsolete branches and directly dependent callers,
 tests or documentation together. Avoid replacing a small problem with configurable
@@ -95,5 +96,4 @@ Run the smallest existing checks covering the affected path and a few focused re
 cases that would fail before the fix. For a removed blocker, demonstrate that useful
 work now proceeds in the concrete condition while the relevant invalid, unauthorized,
 concurrent or interrupted case remains safe. Check affected supported callers and report
-the exact validation performed and any gaps. Follow repository review and delivery rules;
-this skill creates no new approval gate and bypasses none.
+the exact validation performed and any gaps.

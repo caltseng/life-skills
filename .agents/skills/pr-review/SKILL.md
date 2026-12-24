@@ -66,6 +66,4 @@ and follow those instructions; do not silently substitute or claim specialist re
 
 ## Authority
 
-Review is evidence, not permission. It grants no authority to edit, approve or merge
-and bypasses no required checks or approvals. Follow the adopting repository's review
-and delivery rules; implement findings only when separately asked.
+Review alone does not authorize edits, approvals or merges, or waive repository review and delivery rules.
