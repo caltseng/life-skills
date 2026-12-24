@@ -65,21 +65,15 @@ product requirement.
 ## Produce a concise, actionable audit
 
 Lead with the most consequential unnecessary blocking, then maintenance burden. Combine
-findings with the same cause. When a caller such as pr-review supplies a finding format,
-report in that format. Otherwise, for each finding provide:
+findings with the same cause. Use the caller's format when supplied; otherwise use the
+[shared finding format](../pr-review/reviewers/finding-format.md). Include these
+lens-specific details in each finding:
 
-- **Location and evidence:** exact `path:line` or range at the inspected revision, relevant
-  callers/entry points, concrete condition and observed effect (or explicitly labeled
-  reachable scenario), with reproduction or test evidence where available.
 - **Requirement assessment:** the supported contract/invariant and its source, or exactly
   where support evidence was sought and not found. Explain why this is accidental
   complexity rather than a necessary safeguard.
-- **Simpler alternative and behavior:** the smallest removal, consolidation or scoped
-  recovery; name behavior intentionally preserved and behavior intentionally removed.
-  State impact on blocking, maintenance and any affected consumers.
-- **Validation and disposition:** focused tests/checks for the proposed change, material
-  uncertainty and how to resolve it; classify as actionable now, requiring a product or
-  authority decision, or needing more evidence.
+- **Disposition:** classify as actionable now, requiring a product or authority decision,
+  or needing more evidence. If more evidence is needed, say how to obtain it.
 
 Keep unsupported suspicions separate from confirmed findings. State scope and evidence
 limits, including paths not traced or checks not run. If no supported finding remains,
