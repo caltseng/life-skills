@@ -34,7 +34,6 @@ independently.
 ### Review lenses
 
 [The review orchestrator](.agents/skills/pr-review/SKILL.md) lists the standalone lenses.
-Review alone does not authorize edits.
 
 ### Example prompts
 

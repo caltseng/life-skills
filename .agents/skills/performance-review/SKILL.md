@@ -91,5 +91,4 @@ shared causes rather than duplicating findings. Keep suspected opportunities
 separate; unsupported micro-optimization is not a blocker. If no material findings
 remain, say so and record the scoped paths and evidence limits honestly.
 
-Review alone grants no edit, approval or merge authority and bypasses no repository
-checks.
+Review alone does not authorize edits, approvals or merges, or waive repository review and delivery rules.

@@ -70,5 +70,4 @@ replacement, the deletion or the destination it moves to. Favor findings that re
 real conflicts or many words over word-level nits. When trimming is substantial, give
 the always-on size before and after.
 
-Auditing does not authorize edits. Apply fixes only when asked, following the
-repository's review and delivery rules.
+Review alone does not authorize edits, approvals or merges, or waive repository review and delivery rules.
