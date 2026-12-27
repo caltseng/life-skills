@@ -35,7 +35,8 @@ account export. Run both only if requested.
    confirmation link lasts five days. Once confirmed, report that the request
    is processing; don't claim the data has been exported yet.
 3. When the **Your Data Request** email arrives, have the user choose
-   **Download my data** and download the archive from the Goodreads page.
+   **Download my data**, then **Download** on the Goodreads page to save
+   the ZIP archive of JSON files.
    Goodreads says the download link lasts 90 days. If a link expires, follow
    Goodreads' instructions to submit a new request.
 4. If the archive is available locally, check that it opens and its entries
