@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request at its exact head, or audit a repository or time window, by running independent reviewer lenses (correctness, security, code quality, test quality, complexity, performance, docs, structure, AI runtime compatibility, agent instructions, port parity, UI) and merging their findings. Provides evidence-based findings without granting edit or merge authority.
+description: Review a pull request at its exact head, or audit a repository or time window, by running independent reviewer lenses (correctness, contract drift, security, code quality, test quality, complexity, performance, docs, structure, AI runtime compatibility, agent instructions, port parity, UI) and merging their findings. Provides evidence-based findings without granting edit or merge authority.
 ---
 
 # Review orchestrator
@@ -25,6 +25,7 @@ pin one of:
 | Lens | Run when |
 | --- | --- |
 | [Correctness and reliability](reviewers/correctness.md) | Code or behavior changes |
+| [Contract drift](reviewers/contract-drift.md) | An operation has several entry points (UI, API, CLI, jobs, retries) or the change touches one of them; audits |
 | [Security](reviewers/security.md) | Code, config, dependencies, permissions or trust boundaries change where security can be affected; explicit security audits, even without a diff |
 | [Code quality](reviewers/code-quality.md) | Code or tests change |
 | [Test quality](reviewers/test-quality.md) | Tests or tested behavior change, or an explicitly requested audit includes test quality |
