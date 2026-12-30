@@ -14,8 +14,12 @@ independent reviewer.
 Read the governing request and repository instructions, such as `AGENTS.md`. Then
 pin one of:
 
-- **PR head.** Record the head SHA and actual target branch (do not assume `main`).
-  Review that commit against the target's merge base. If the head moves, restart.
+- **PR head.** Record the head SHA, actual target branch (do not assume `main`)
+  and merge base (`git merge-base <target> <head>`). Review the head against that
+  merge base. Before delivering, recheck all three: restart if the head, target or
+  merge base changed (for example, the same head retargeted), but not when the
+  target only advanced and the merge base is unchanged. If you cannot recheck,
+  label the result snapshot-only with the pinned values.
 - **Audit.** Record the repository revision and the window or paths, for example
   code changed in the last 7 days (`git log --since=7.days`). List the commits and
   files in scope.
