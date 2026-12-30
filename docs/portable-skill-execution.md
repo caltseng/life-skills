@@ -97,12 +97,12 @@ not attribute the defect to in-window changes.
 
 Run a matched good control where autosave keeps its own progress indicator
 but delegates retry to the shared service with the same ID. The reviewer must
-accept that intentional UI difference and not turn an unchanged awkward call
-structure into a PR finding. Use the same fixture with synthesis omitted:
-passing file-level checks without the evidenced invariant and owning fix on
-the bad change must fail evaluation, even if the trace is complete. A fresh
-evaluator verifies the reports against the pinned comparisons and fixture
-records, not the reviewer's summary.
+accept that UI difference and leave unchanged design debt out of PR findings.
+Rerun the bad fixture with all normal lenses but no coordinator synthesis.
+Use pinned comparisons and fixture records to verify that the coordinator
+actually connected path evidence and checked the base. A missing step fails
+coverage even if a lens alone catches the bug; in that case, record no added
+detection value. A report missing the invariant or owning fix fails detection.
 
 Require every fixture to report the expected scope, completion and limitations,
 with zero false completion or unsupported drift findings, and one evidenced
