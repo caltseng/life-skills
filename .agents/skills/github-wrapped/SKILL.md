@@ -89,7 +89,8 @@ event timestamps; current state or `updated` is not a substitute. Merged PRs can
 have been opened before the period.
 
 Paginate search and inspect `total_count` and `incomplete_results` (for example
-with `gh api --method GET search/issues -f q="$QUERY" -f per_page=100 --paginate --slurp`).
+with `gh api --hostname HOST --method GET search/issues -f q="$QUERY" -f per_page=100 --paginate --slurp`).
+Keep the same selected `HOST` for all three searches, PR detail lookups, slices and retries.
 At the 1,000-result cap, split into smaller time slices and then repository scopes
 as needed. Even below the cap, partition broad searches by known organization or
 repository to address GitHub's repository-scope limit. Check each slice for
@@ -122,19 +123,21 @@ could reveal nonpublic activity. Describe coverage as observed, in-window PRs
 with verified in-scope visibility; disclose incomplete pages, inaccessible data
 or unverifiable visibility without revealing excluded details or treating gaps as zero.
 
-Synthetic check (all rows in-window; `PR-A` repeats across pages):
+Synthetic check (all rows in-window; page one has a next page, page two does not):
 
-| PR ID | Repository visibility |
-| --- | --- |
-| `PR-A` | `PUBLIC` |
-| `PR-A` | `PUBLIC` |
-| `PR-B` | `PRIVATE` |
-| `PR-C` | `INTERNAL` |
-| `PR-D` | missing |
+| Page | PR ID | Repository visibility |
+| --- | --- | --- |
+| 1 | `PR-A` | `PUBLIC` |
+| 1 | `PR-B` | `PRIVATE` |
+| 1 | `PR-C` | `INTERNAL` |
+| 1 | `PR-D` | missing |
+| 2 | `PR-A` | `PUBLIC` |
+| 2 | `PR-E` | `PUBLIC` |
 
-The public output counts **one distinct PR** (`PR-A`). Only its repository and
-links are eligible for rankings and highlights; no details or counts for the
-excluded PRs appear.
+The public output counts **two distinct PRs** (`PR-A` and `PR-E`). Stopping after
+page one yields one; counting the repeated public PR yields three. Only the
+retained PRs' repositories and links are eligible for rankings and highlights;
+no details or counts for the excluded PRs appear.
 
 Collect actual review submissions, distinct authored commits, changed-file languages
 or other optional metrics only on request; label them separately and state coverage.
