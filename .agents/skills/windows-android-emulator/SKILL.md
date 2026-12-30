@@ -77,12 +77,18 @@ restore preferences.
 ## Verify boot, packages and interaction
 
 Poll at modest intervals using one stopwatch (`$clock`, started before polling)
-and one total budget in milliseconds (`$bootBudgetMs`). For each attempt, use
-the verified `$adb` path and the `emulator-<port>` serial from above:
+and one total budget in milliseconds (`$bootBudgetMs`). Initialize the
+last-completed diagnostics once per polling run:
+
+```powershell
+$bootExitCode = $bootStdout = $bootStderr = $null
+```
+
+For each attempt, reset only the status and use the verified `$adb` path and
+the `emulator-<port>` serial from above:
 
 ```powershell
 $bootStatus = 'timeout'
-$bootExitCode = $bootStdout = $bootStderr = $null
 if ($clock.Elapsed.TotalMilliseconds -lt $bootBudgetMs) {
     $probe = New-Object System.Diagnostics.Process
     $probe.StartInfo.FileName = $adb
