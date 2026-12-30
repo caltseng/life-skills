@@ -25,8 +25,12 @@ the one that wrote them.
 - **Runtime-only syntax and terms.** Slash commands, named tools, built-in agent names,
   UI buttons or panels, `@` mentions and special link schemes that only one runtime
   understands. Replace them with plain instructions that describe the intent.
-- **Links and paths.** Plain Markdown with relative links that resolve after install.
-  No absolute local paths, and no links that break when a skill folder is copied alone.
+- **Links and paths.** Use plain Markdown with relative links that resolve in the
+  documented install unit. Treat each skill folder as standalone unless the
+  install instructions say to copy a bundle of sibling folders together. In
+  that case, preserve the sibling layout when checking links. Don't flag links
+  that resolve in the bundle; report a required sibling or target that's
+  missing from that layout. Flag absolute local paths in either case.
 - **Capability assumptions.** Instructions that require subagents, a browser, network
   access or a particular tool should say what to do when the runtime lacks it.
 
