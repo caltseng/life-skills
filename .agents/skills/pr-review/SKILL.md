@@ -16,10 +16,11 @@ pin one of:
 
 - **PR head.** Record the head SHA, actual target branch (do not assume `main`)
   and merge base (`git merge-base <target> <head>`). Review the head against that
-  merge base. Before delivering, recheck all three: restart if the head, target or
-  merge base changed (for example, the same head retargeted), but not when the
-  target only advanced and the merge base is unchanged. If you cannot recheck,
-  label the result snapshot-only with the pinned values.
+  merge base. Before delivering, recheck all three. Restart if the head or merge
+  base changed, including when the same head is retargeted to a different merge
+  base. If only the target advanced or was renamed with the same merge base, the
+  comparison is intact: update the recorded target and continue. If you cannot
+  recheck, label the result snapshot-only with the pinned values.
 - **Audit.** Record the repository revision and the window or paths, for example
   code changed in the last 7 days (`git log --since=7.days`). List the commits and
   files in scope.
@@ -65,7 +66,8 @@ and follow those instructions; do not silently substitute or claim specialist re
   evidence and the highest supported priority.
 - Spot-check every blocking finding and a sample of follow-ups against the pinned
   revision; drop or downgrade claims that do not hold.
-- Report the pinned scope, lenses run and skipped, merged findings in the shared
+- Report the pinned scope (and, for a PR, whether it was rechecked at delivery or
+  is snapshot-only), lenses run and skipped, merged findings in the shared
   format, unsupported suspicions, and checks run or not run. Say explicitly when
   there are no blocking findings.
 
