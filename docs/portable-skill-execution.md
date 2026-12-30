@@ -5,18 +5,14 @@
 At main `ad4f227`, [`pr-review`](../.agents/skills/pr-review/SKILL.md) pins a PR
 comparison or audit scope, routes lenses and verifies findings. The
 [finding format](../.agents/skills/pr-review/reviewers/finding-format.md) records
-evidence and gaps, but neither records which instruction copies actually ran
-or lets a fresh observer distinguish completed work from a plausible summary
-of assigned work. A standalone lens can correctly report its own files and
-still miss a recurring failure at the boundary between callers, instruction
-resolution and result reporting. The existing
+evidence and gaps, but neither records which instruction copies actually ran.
+The review also needs to catch a broken rule that looks correct in each
+changed file but fails across callers that should share one owner. The existing
 [contract-drift lens](../.agents/skills/pr-review/reviewers/contract-drift.md)
 traces one operation across entry points; [runtime compatibility](../.agents/skills/pr-review/reviewers/runtime-compat.md)
 checks install layouts; [instructions-audit](../.agents/skills/instructions-audit/SKILL.md)
-checks overlapping guidance. Local success in any one of those checks does
-not show that two entry points loaded the same instructions or enforced the
-same outcome. A coordinator must connect those observations, not infer a
-common cause from similar symptoms.
+checks overlapping guidance. The coordinator connects evidence across these
+lenses only when it bears on the same operation and invariant.
 
 Reuse what landed: [#16](https://github.com/caltseng/life-skills/pull/16)
 owns the instruction audit, [#24](https://github.com/caltseng/life-skills/pull/24)
@@ -57,30 +53,25 @@ collapse same-cause findings and disclose unchecked coverage. Report
 snapshot-only or restart on comparison changes as the existing rule requires;
 incomplete coverage is never an unqualified clean review.
 
-For PRs, trigger architecture-drift synthesis when a change touches an entry
-point, instruction resolution, or a shared behavior boundary, or when evidence
-suggests a related recurrence. For full or time-window audits, always do a
-bounded synthesis across in-scope findings and changes; trace only implicated
-operations, keeping out-of-window context separate from audited coverage.
-Start with the operation and its invariant, then map **actual** entry points
-from configured calls and reachable code (for example native invocation,
-direct reads, CLI/UI adapters and retry/resume where present). Compare the
-expected and observed outcome, instruction source/precedence and durable
-result per path. Check repository-local shadowing and stale installed copies
-when multiple sources exist; neither a duplicate name nor an older copy is a
-defect absent evidence that it is selected and changes behavior. Distinguish
-intentional differences, unreachable paths and hypotheses from supported
-findings. Use a fresh process or run context to verify selection and a fresh
-read of the comparison or persisted result to verify effects, not the
-originating actor's summary. Deduplicate by causal boundary and violated
-invariant; keep distinct causes separate even when they look alike.
+For PRs, synthesize architecture findings only when changed behavior or lens
+evidence implicates an invariant shared across entry points, retries, or
+instruction sources. For full and time-window audits, synthesize in-scope
+findings and trace only implicated operations; keep out-of-window context
+separate. Name the invariant and its intended owner. Compare expected and
+observed outcomes along reachable paths, using the pinned base to separate
+introduced regressions from inherited debt. Verify durable effects by reading
+them back. When instruction selection matters, verify the selected source and
+precedence in a fresh context: a stale or shadowed copy is not a defect unless
+it runs and changes behavior. Report the smallest fix at the owning boundary.
+Do not flag intentional differences, unreachable paths or unsupported
+hypotheses. Deduplicate by cause and violated invariant.
 
 ## Ordered changes
 
 | ID | Owner and files | Delivery, compatibility and rollback |
 | --- | --- | --- |
 | **LS1** | Review maintainer: `pr-review/SKILL.md`, `reviewers/contract-drift.md` and, for trace/evidence conventions only, `reviewers/finding-format.md` and `reviewers/runtime-compat.md` under `.agents/skills/pr-review/`. | Blocked until all seven plan check-ins land. Add the coordinator's coverage trace and architecture synthesis for PRs and both audit modes; preserve existing lens triggers, finding consumers and authority boundaries. Pilot in a copied sibling bundle beside the previous revision; migrate by updating the bundle together. Remove only orchestration prose superseded by the trace; revert the LS1 changes together if the pilot misreports coverage or loses portability. |
-| **LS2** | Skill maintainers: the same review bundle for evaluation-driven refinements, then representative substantial `SKILL.md` files such as [expense inventory](../.agents/skills/expense-receipt-inventory/SKILL.md) and [Goodreads export](../.agents/skills/goodreads-export/SKILL.md); install docs only if an install instruction changes. | Blocked on accepted LS1. Evaluate drift synthesis in realistic synthetic PR, full-audit and windowed-audit cases before adopting the contract in remaining substantial skills with a demonstrated gap. Keep existing inputs, permission boundaries and install units. Migrate one install unit per reviewable change; remove repeated guidance only once its canonical home is reachable in that unit. Revert an affected unit independently, without rolling back LS1. Leave simple or already adequate skills alone. |
+| **LS2** | Review maintainer: the same review bundle; another skill's maintainer only if evaluation verifies a gap in that skill. | Start only after verifying LS1 is merged into the default branch. Evaluate the merged behavior before refining it. Leave unrelated skills unchanged unless evidence establishes a gap; keep existing inputs, permissions and install units, and make any justified change independently reversible. |
 
 ## Evaluation and decision rules
 
@@ -92,27 +83,38 @@ Include a changed merge base and a stale or shadowed skill selected by only one
 entry point. A separate observer checks the emitted trace against the recorded
 reads, scope and outcomes without inheriting the coordinator's claims.
 
-**LS2:** Use fixtures where individually passing file checks conceal a recurring
-cross-path failure, plus matched controls with intentional divergence, an unused
-stale copy and similar symptoms from unrelated causes. A fresh evaluator compares
-the PR, full audit and windowed audit reports with the fixture's expected paths,
-causes and time bounds. Test copied standalone and bundled installs, including a
-missing sibling and constrained runtimes. Use fake exports and permissions:
-metadata-only receipts are not read receipts; a pending archive request or
-library CSV is not a complete account export. Verify reported state by separately
-reading fixture records, not by trusting task output. No live accounts or devices.
+**LS2:** Use one synthetic non-skill example. A first PR adds a retrying save
+job and makes the shared save service own retries under the original request
+ID. A second PR adds editor autosave with a competing retry rule that issues
+a new request ID after a timeout. Both changes look reasonable in isolation, but
+if the first write commits before the timeout, the second PR can cause a
+second write. Require the reviewer to identify the broken one-write invariant,
+trace both paths, and recommend the smallest owning fix: route autosave retries
+through the shared save service with the original request ID. At the second
+PR's pinned base, verify that this duplicate-write path did not exist. For a
+full audit, report the cause once; for a window excluding the second PR, do
+not attribute the defect to in-window changes.
+
+Run a matched good control where autosave keeps its own progress indicator
+but delegates retry to the shared service with the same ID. The reviewer must
+accept that intentional UI difference and not turn an unchanged awkward call
+structure into a PR finding. Use the same fixture with synthesis omitted:
+passing file-level checks without the evidenced invariant and owning fix on
+the bad change must fail evaluation, even if the trace is complete. A fresh
+evaluator verifies the reports against the pinned comparisons and fixture
+records, not the reviewer's summary.
 
 Require every fixture to report the expected scope, completion and limitations,
 with zero false completion or unsupported drift findings, and one evidenced
 finding per seeded in-scope cause. Require relative links to resolve in each intact
-install unit and missing dependencies to be disclosed. No measured runtime
-baseline is available here. Before LS1 changes, capture wall time, instruction
-bytes read, reads/delegations and verification calls on the current bundle.
-Repeat paired runs on the same fixtures, runtime/configuration and permissions
-(compare cold and warm starts separately); report medians, spread and counts.
-An ordinary docs-only PR must not add an architecture pass or extra reviewer
-unless a trigger applies. If targeted synthesis adds cost, report it alongside
-the missed failures it catches; trim redundant reads before broadening rollout.
+install unit and missing dependencies to be disclosed. Check a copied review
+bundle and a copied standalone skill, plus a missing sibling and a constrained
+runtime. For cost, record the extra reads, reviewers or checks actually needed
+and what failure they catch. An ordinary docs-only PR must not add an
+architecture pass or reviewer unless a trigger applies. Benchmark only if the
+pilot shows a concrete overhead concern and instrumentation is available:
+compare matched runs and use cold/warm timings, medians or byte counts only
+as relevant to that concern.
 
 **Non-goals:** no new framework, global installations, permissions, mandatory
 template for trivial skills, or changes to Phalanx. A prose-only checklist without
