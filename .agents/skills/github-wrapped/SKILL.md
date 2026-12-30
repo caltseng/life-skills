@@ -10,10 +10,14 @@ Use the installed `gh` and collect read-only evidence before writing an upbeat r
 ## Set identity, period and audience
 
 - Accept a username and year; default to the authenticated user and current year-to-date.
-  Check `gh auth status` for the intended host, use `gh api user --jq .login` only
-  for the default login, and verify the target with `gh api users/USERNAME`. Use
-  `--hostname HOST` consistently on other hosts. Do not switch accounts, broaden
-  scopes, reset login or print tokens to fill a gap.
+  Check only the active account on the selected host with
+  `gh auth status --hostname HOST --active --no-refresh`. If either flag is
+  unavailable (see `gh auth status --help`), report that the scoped, non-refreshing
+  preflight cannot be verified; do not fall back to checking all accounts or
+  allowing a refresh. Use `gh api user --hostname HOST --jq .login` only for the
+  default login, and verify the target with `gh api users/USERNAME --hostname HOST`.
+  Use `--hostname HOST` consistently. Do not switch accounts, broaden scopes,
+  reset login, retrieve credentials or print tokens to fill a gap.
 - Record the host, resolved login, year, retrieval time and exact cutoff. Use the
   half-open `[start, end)` interval from January 1 midnight to the next January 1
   or the captured cutoff for YTD. Default event time to UTC; use offset-aware
@@ -96,12 +100,41 @@ with bounded retries and disclose remaining gaps, including unverified repositor
 
 Page `pullRequestReviewContributions(first: 100, after: $endCursor)` on the bounded
 collection, using `pageInfo { hasNextPage endCursor }` and nodes with `occurredAt`,
-`pullRequest { id url }` and `pullRequestReview { id submittedAt author { login } url }`.
+`pullRequest { id url repository { nameWithOwner visibility } }` and
+`pullRequestReview { id submittedAt author { login } url }`.
+
+Apply the audience filter to each node before counting, bucketing, deduplicating,
+ranking or selecting links. For a public-only recap, keep only nodes whose PR
+repository has `visibility: PUBLIC`; exclude `PRIVATE`, `INTERNAL`, and missing,
+null or unrecognized visibility. In an explicitly authorized private scope,
+keep known `PRIVATE` or `INTERNAL` nodes only if that repository is in scope;
+viewer access alone does not qualify. Exclude unknown visibility there too.
+Use only retained nodes for review-derived outputs; public evidence summaries
+must not reveal excluded rows, counts, repository names or links.
+
 Use `occurredAt` for contribution trends under the event-time boundary; `submittedAt`
 dates the linked review, not every review on the PR. The connection represents the
-most recently submitted review per PR reviewed, not all submissions. Keep the
-GitHub-reported profile review count separate; count distinct observed PR IDs
-across the whole interval rather than summing monthly uniques.
+most recently submitted review per PR reviewed, not all submissions. Count distinct
+retained PR IDs across the whole interval rather than summing monthly uniques.
+Keep the GitHub-reported profile review count separate: it is not audience-filtered
+and must not stand in for the observed count. Omit it from a public recap if it
+could reveal nonpublic activity. Describe coverage as observed, in-window PRs
+with verified in-scope visibility; disclose incomplete pages, inaccessible data
+or unverifiable visibility without revealing excluded details or treating gaps as zero.
+
+Synthetic check (all rows in-window; `PR-A` repeats across pages):
+
+| PR ID | Repository visibility |
+| --- | --- |
+| `PR-A` | `PUBLIC` |
+| `PR-A` | `PUBLIC` |
+| `PR-B` | `PRIVATE` |
+| `PR-C` | `INTERNAL` |
+| `PR-D` | missing |
+
+The public output counts **one distinct PR** (`PR-A`). Only its repository and
+links are eligible for rankings and highlights; no details or counts for the
+excluded PRs appear.
 
 Collect actual review submissions, distinct authored commits, changed-file languages
 or other optional metrics only on request; label them separately and state coverage.
