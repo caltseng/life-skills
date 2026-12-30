@@ -105,9 +105,17 @@ payment is a separate exception, not paid spending or proof of non-payment; an
 amount-linked quote supports a candidate link, not settlement, final scope or completion.
 
 - Link each ledger row once to its payment relationship (deposit, installment, balance);
-  invoice totals are not additional spending. Exclude transfers and card payments;
-  resolve pending/posted and split duplicates without relying on amount/date alone; link
+  invoice totals are not additional spending. Resolve pending/posted and split
+  duplicates without relying on amount/date alone; link
   recovered rows to existing off-ledger records rather than counting them again.
+- Classify by what the payment did, not by the ledger label or payment method. Exclude
+  evidenced movements between the user's own accounts and repayments of the user's
+  card balance from new spending, but keep their original row references. Count each
+  documented purchase once, whether paid by card or by transfer to a vendor. If the
+  evidence does not distinguish an internal movement from a vendor payment, keep the
+  row unresolved and outside reconciled paid totals. For example, a $500 repair
+  charged to a card, a $500 repayment of that card balance and a $200 transfer
+  documented as payment to a contractor represent $700 of spending, not $1,200.
 - Allocate a payment covering several invoices only on evidence; otherwise keep it
   shared and unallocated. Never invent item prices or prorate tax, discounts or costs
   without basis.
@@ -150,8 +158,9 @@ otherwise: detail reference, separate payment/work/delivery/document dates, item
 scope in plain English, evidence links, amount, currency, basis
 (paid/quoted/invoiced/app-reported/refunded), confidence and gaps. Show disputed debits,
 provisional refunds and unpaid or payment-unmatched documents (including photo-only)
-with amounts; keep actual debits, and never net provisional refunds or count unmatched
-amounts as paid. Then include:
+with amounts; keep actual debits traceable without counting evidenced internal
+movements or card balance repayments as new spending. Never net provisional refunds
+or count unmatched amounts as paid. Then include:
 
 - **Projects/services:** reference, asset, vendor, work and payment dates, scope,
   completion status with evidence, and big-ticket flags on the agreed basis; label
