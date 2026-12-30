@@ -36,6 +36,9 @@ independently.
 
 [The review orchestrator](.agents/skills/pr-review/SKILL.md) lists the standalone lenses.
 
+See the [portable skill execution and evaluation plan](docs/portable-skill-execution.md)
+for the proposed review contract and adoption sequence.
+
 ### Example prompts
 
 - "Use complexity-killer to simplify this change without weakening safeguards."
