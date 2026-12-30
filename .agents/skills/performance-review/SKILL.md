@@ -13,9 +13,9 @@ tooling or separate agent is required; a review may have no material findings.
 ## Establish scope and trace costs
 
 Read the governing request, applicable repository instructions and supported behavior
-contracts from current documentation, callers and tests. For a PR, record its exact
-head SHA and actual target branch; inspect that head against the target's merge base.
-Bind evidence and recommendations to that revision and restart if the head changes.
+contracts from current documentation, callers and tests. For a PR, pin and recheck
+the comparison as in [pr-review](../pr-review/SKILL.md#1-pin-the-scope), binding
+evidence and recommendations to it.
 For other reviews, record the inspected revision and comparison baseline.
 
 Trace reachable changed paths from real entry points through callers, downstream
