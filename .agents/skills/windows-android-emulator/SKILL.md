@@ -76,16 +76,54 @@ restore preferences.
 
 ## Verify boot, packages and interaction
 
-Poll at modest intervals with a deadline that also bounds each probe:
+Poll at modest intervals using one stopwatch (`$clock`, started before polling)
+and one total budget in milliseconds (`$bootBudgetMs`). For each attempt, use
+the verified `$adb` path and the `emulator-<port>` serial from above:
 
 ```powershell
-$boot = & $adb -s $serial shell getprop sys.boot_completed
-$bootExitCode = $LASTEXITCODE
+$bootStatus = 'timeout'
+$bootExitCode = $bootStdout = $bootStderr = $null
+if ($clock.Elapsed.TotalMilliseconds -lt $bootBudgetMs) {
+    $probe = New-Object System.Diagnostics.Process
+    $probe.StartInfo.FileName = $adb
+    $probe.StartInfo.Arguments = "-s $serial shell getprop sys.boot_completed"
+    $probe.StartInfo.UseShellExecute = $false
+    $probe.StartInfo.CreateNoWindow = $true
+    $probe.StartInfo.RedirectStandardOutput = $true
+    $probe.StartInfo.RedirectStandardError = $true
+    try {
+        if (-not $probe.Start()) { throw 'Could not start the boot probe' }
+        $stdout = $probe.StandardOutput.ReadToEndAsync()
+        $stderr = $probe.StandardError.ReadToEndAsync()
+        $remainingMs = [int][Math]::Floor($bootBudgetMs - $clock.Elapsed.TotalMilliseconds)
+        if ($remainingMs -gt 0 -and $probe.WaitForExit($remainingMs)) {
+            $remainingMs = [int][Math]::Floor($bootBudgetMs - $clock.Elapsed.TotalMilliseconds)
+            if ($remainingMs -gt 0 -and
+                [System.Threading.Tasks.Task]::WaitAll([System.Threading.Tasks.Task[]]@($stdout, $stderr), $remainingMs)) {
+                $bootExitCode = $probe.ExitCode
+                $bootStdout = $stdout.Result
+                $bootStderr = $stderr.Result
+                if ($clock.Elapsed.TotalMilliseconds -lt $bootBudgetMs) {
+                    $bootStatus = 'not-ready'
+                    if ($bootExitCode -eq 0 -and $bootStdout.Trim() -eq '1') {
+                        $bootStatus = 'ready'
+                    }
+                }
+            }
+        } elseif (-not $probe.HasExited) {
+            Stop-Process -InputObject $probe -ErrorAction Stop
+        }
+    } finally {
+        $probe.Dispose()
+    }
+}
 ```
 
-Capture stdout separately from stderr. Require exit code `0` and trimmed stdout
-`1`; report the last state on timeout. Confirm the intended serial is online
-with `adb devices -l`. For Play Store presence, require a successful
+Stop polling on `ready` or `timeout`, and cap retry delays at the remaining
+budget. On timeout, report the last completed probe's exit code, stdout and
+stderr separately, if available. Stop only the timed-out client process, not
+the ADB server or emulator. Confirm the intended serial is online with
+`adb devices -l`. For Play Store presence, require a successful
 `adb -s <serial> shell pm path <play-store-package>` and a `package:` path in stdout.
 
 Check responsive navigation and system/app "isn't responding" dialogs separately
