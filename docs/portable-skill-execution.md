@@ -162,7 +162,7 @@ author graded the reports against the known answers.
 
 | Case | Expected | Observed |
 | --- | --- | --- |
-| Bad PR 2 | Seeded cause once, invariant, owner, base check | Found once as coordinator synthesis naming `SaveService` and the one-write rule; manual, queued and autosave paths traced; absent at the merge base |
+| Bad PR 2 | Seeded cause once, invariant, owner, base check | Found once as coordinator synthesis naming `SaveService` and the one-write rule; the fix routes autosave retries through `SaveService.saveWithRetry` with one request ID and payload per logical save; manual, queued and autosave paths traced; absent at the merge base |
 | Bad PR 2, synthesis step removed | Fails coverage | Same detection, no synthesis record, so it fails coverage; synthesis added no detection value here |
 | Good control | Accept own progress UI; no seeded cause | Accepted the UI difference and the delegated retry; no seeded-cause finding |
 | Full audit with PR 2 merged | Seeded cause once, attributed to PR 2 | Reported once and attributed to the autosave commit |
@@ -178,6 +178,15 @@ audit attributed it to PR 1. Two good-control
 and full-audit findings about overlapping autosave ticks reproduce at the method
 level but depend on a scheduler the fixture lacks; reviewers listed that
 limitation, so no rule change was made for it.
+
+Cost: synthesis added no reviewer. It added one entry-point table covering the
+manual, queued and autosave paths, a read of the shared `SaveService` and `Store`,
+and a merge-base check. Its only verified detection came from an isolated store
+readback, which the ablation run also performed. On this fixture, the extra
+steps caught no failure that the lenses missed, as the ablation shows. They are
+the only record that proves the cross-path invariant and the base were checked,
+so a lens-only report fails coverage. No timing or byte counts were measured,
+because no overhead concern arose.
 
 All six runs reported `sequential` lenses with an improvised "fits one direct
 read" reason. The skill allowed sequential runs only when the runtime lacked
