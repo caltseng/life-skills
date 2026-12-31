@@ -13,7 +13,11 @@ coverage trace and the final report.
 ## 1. Pin the scope
 
 Read the governing request and repository instructions, such as `AGENTS.md`. Record
-the review start in UTC for compatibility age checks, then pin one of:
+the path of this coordinating skill as actually read and its revision or SHA-256
+when observable; otherwise write `identity unverified`. Include how it was
+loaded: native discovery, explicit direct read, or `unverified` when you cannot
+tell which copy ran. Record the review start in UTC for compatibility age checks,
+then pin one of:
 
 - **PR head.** Record the head SHA, actual target branch (do not assume `main`)
   and merge base (`git merge-base <target> <head>`). Review the head against that
@@ -115,10 +119,11 @@ never reported as clean.
   every synthesized finding and a sample of follow-ups against the pinned
   revision; drop or downgrade claims that do not hold.
 - Report the pinned scope (and, for a PR, whether it was rechecked at delivery or
-  is snapshot-only), the coverage trace, whether coverage is complete, the
-  synthesis outcome, merged findings in the shared format, unsupported
-  suspicions, and checks run or not run. Say explicitly when there are no
-  blocking findings.
+  is snapshot-only), one concise **Coordinator source** line with the recorded
+  source identity alongside the lens coverage trace, whether coverage is
+  complete, the synthesis outcome, merged findings in the shared format,
+  unsupported suspicions, and checks run or not run. Say explicitly when there
+  are no blocking findings.
 
 ## Authority
 
