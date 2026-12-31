@@ -92,11 +92,13 @@ never reported as clean.
   audit, synthesize in-scope findings and trace only implicated operations; keep
   out-of-window context separate. Name the invariant and its intended owner,
   compare expected and observed outcomes along reachable paths as in
-  [contract drift](reviewers/contract-drift.md), and use the pinned base to label
-  each failure introduced or inherited. Verify durable effects by reading them
-  back. When instruction selection matters, verify the selected source and
-  precedence in a fresh context; a mismatch is a defect only if the selected
-    source runs and changes behavior. Report the smallest fix at the owning boundary and
+  [contract drift](reviewers/contract-drift.md), and label each failure introduced
+  or inherited against the pinned base (the merge base for a PR, the revision
+  before the window for a window audit; for a full audit, only where history
+  shows it). Verify durable effects by reading them back. When instruction
+  selection matters, verify the selected source and precedence in a fresh
+  context; a mismatch is a defect only if the selected source runs and changes
+  behavior. Report the smallest fix at the owning boundary and
   mark these findings as coordinator synthesis, citing the lens evidence they
   connect. Do not flag intentional differences, unreachable paths or unsupported
   hypotheses.
