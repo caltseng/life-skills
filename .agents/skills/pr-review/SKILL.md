@@ -55,7 +55,8 @@ can skip security with a reason; security-relevant instructions are not an autom
 
 Give each lens reviewer the pinned scope, the governing request, its lens file and the
 [shared finding format](reviewers/finding-format.md), and nothing from other lenses.
-Run lenses as parallel independent agents when the runtime supports them; otherwise
+Run lenses as parallel independent agents when the runtime supports them; otherwise,
+or when the caller or the runtime's governing instructions require a single reviewer,
 run them one at a time, writing down each lens's findings before starting the next.
 For actual vulnerability review, use an available specialized security-review agent
 when the runtime's governing instructions require it. If unavailable, report the gap
