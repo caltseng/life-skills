@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en">
+<!-- For a non-English sheet, set lang/dir to the content language and translate
+     the fixed labels: title and heading "Pray for", "At a glance:",
+     "Church & faith:", aria-label "Prayer points", "Sources:", "Photos:" and
+     "Last updated". -->
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <title>Pray for {{SUBJECT}}</title>
@@ -33,7 +37,7 @@
       margin: 10pt 0;
     }
     .prayers section { break-inside: avoid; }
-    .prayers section:last-child { grid-column: 1 / -1; }
+    .prayers section:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .prayers p { margin: 0; }
     footer { border-top: 1pt solid #536475; padding-top: 6pt; font-size: 8.5pt; }
     footer p { margin-bottom: 5pt; }
