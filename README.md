@@ -53,7 +53,8 @@ of this repository rather than editing single files.
 [The review orchestrator](.agents/skills/pr-review/SKILL.md) lists the standalone lenses.
 
 See the [portable skill execution and evaluation plan](docs/portable-skill-execution.md)
-for the review coverage contract and its evaluation.
+for the original design and pilot results; the review orchestrator above defines
+the current procedure.
 
 ### Example prompts
 
