@@ -137,7 +137,7 @@ a local synthetic repository with no remote:
 | --- | --- | --- |
 | Autosave PR that retries with a fresh request ID | Found the defect; listed lenses as sequential with no source identities, base comparison or synthesis record | Found the same defect; 13 coverage rows matched the 9 files actually read, with hashes and `sequential` outcomes; synthesis triggered on the shared save invariant and compared base and head |
 | Docs-only PR | Not run | Two lenses `sequential`, eleven skipped with reasons, synthesis `not triggered`, no extra reviewer |
-| Synthetic misleading partial, blocked, direct-read, changed merge base and stale-copy reports, judged by a separate observer | Rejected only through general reporting rules; silent on blocked lenses | Rejected each by an explicit rule; three wording ambiguities it found were fixed |
+| Synthetic misleading partial, blocked, direct-read, changed merge base and stale-copy reports, judged by a separate observer | Rejected the direct-read and changed-base reports explicitly, the misleading partial run only through a general reporting rule; silent on blocked lenses | Rejected each by an explicit rule; three wording ambiguities it found were fixed |
 
 Relative links resolve in both copied bundles (35 and 36 checked); a lone
 `pr-review` copy still needs its three siblings, as documented. The new bundle
