@@ -53,8 +53,8 @@ Each tester:
 1. Starts with the normal user flow for the charter.
 2. After every action, observes the result (rendered page, screenshot, output, exit
    code), re-reading once the page settles so it is not stale, and chooses the next
-   action from what it saw: probe what looked odd,
-   interrupt, retry, go back or reload, try recovery. Do not follow a fixed script.
+   action from what it saw: probe what looked odd, interrupt, retry, go back or
+   reload, try recovery. Do not follow a fixed script.
 3. Stops when the charter's goal is met or blocked, or the time box ends.
 
 Example: *observation* - after adding "Milk" the counter still reads "0 items";
@@ -74,6 +74,7 @@ record it as a failure.
 - Browser automation may perform individual actions you chose after observing. It
   must not replace exploration with a prewritten playback, test suite, DOM or
   storage mutation, API-only calls or code reading; use those only for diagnosis.
+  Clearing site data to reach a fresh state is setup, not testing.
 - If no browser or no runnable build is available, the UI charters are `blocked`,
   not passed. Say what was missing.
 
