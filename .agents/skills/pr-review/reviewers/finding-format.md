@@ -16,6 +16,9 @@ For each finding:
 - Evidence: `path:line` (or range) at the pinned revision, with the observed
   behavior or concrete failure scenario and the rule, contract or requirement it
   violates. Label anything not observed as a reachable scenario or hypothesis.
+  For a PR, say whether the head introduced the failure or the base already had
+  it. A coordinator-synthesized finding says so and cites the lens findings it
+  connects.
 - Fix: the simplest correction, naming behavior preserved and behavior removed.
 - Acceptance criteria: the observable result or focused check that proves the fix.
 ```

@@ -27,7 +27,8 @@ Record one row per path:
 Check the boundaries that apply: reload, account switch, old data, failed save,
 partial completion and repeated requests. Use a fresh observer where possible: read
 back from storage or reload rather than trusting the UI or caller that started the
-action.
+action. For a PR, check each failing path at the pinned merge base and label the
+failure introduced or inherited.
 
 ## Report
 

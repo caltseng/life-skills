@@ -7,7 +7,8 @@ description: Review a pull request at its exact head, or audit a repository or t
 
 Pin a scope, choose lenses, run each lens independently, then merge and verify
 their findings. Each lens lives in its own file so it can be handed alone to an
-independent reviewer.
+independent reviewer. One coordinator per repository owns the pinned scope, the
+coverage trace and the final report.
 
 ## 1. Pin the scope
 
@@ -43,7 +44,8 @@ pin one of:
 | [Port and rewrite parity](reviewers/port-parity.md) | A replacement implementation exists |
 | [UI](reviewers/ui.md) | User-facing strings (including published descriptions and metadata), layout, styling or interactions change |
 
-Honor a caller's explicit lens list. Record each skipped lens with a one-line reason.
+Honor a caller's explicit lens list. Record each skipped lens and its one-line reason in
+the coverage trace (step 3).
 Keep test-quality review scoped to affected tests and behavior, not unrelated suites.
 Keep security review scoped to affected assets and trust paths, expanding across files
 only as needed to establish control, defenses and impact. Unrelated docs-only changes
@@ -55,21 +57,59 @@ Give each lens reviewer the pinned scope, the governing request, its lens file a
 [shared finding format](reviewers/finding-format.md), and nothing from other lenses.
 Run lenses as parallel independent agents when the runtime supports them; otherwise
 run them one at a time, writing down each lens's findings before starting the next.
-Never claim independent review that did not happen.
 For actual vulnerability review, use an available specialized security-review agent
 when the runtime's governing instructions require it. If unavailable, report the gap
 and follow those instructions; do not silently substitute or claim specialist review.
 
-## 4. Merge and verify
+Record one coverage row for every lens listed in step 2, including skipped ones:
+
+| Lens | Source read | Loaded by | Outcome | Evidence or reason |
+| --- | --- | --- | --- | --- |
+
+- **Source read:** the lens or skill file actually read, with its revision or
+  content hash when observable; otherwise write `identity unverified`.
+- **Loaded by:** native discovery, explicit direct read, or `unverified` when you
+  cannot tell which copy ran.
+- **Outcome:** `independent` (a separate reviewer applied the lens to the pinned
+  scope and returned its own scope line), `sequential` (you applied it yourself,
+  including direct reads without delegation), `skipped` or `blocked`. Give a reason
+  for every outcome other than `independent`.
+- **Evidence:** the lens's scope line and finding keys, or `No supported findings`.
+
+Delegating a lens, listing a skill or assuming it is installed is not execution.
+Coverage is incomplete when an applicable lens was blocked, skipped without the
+caller's exclusion, or you cannot tell which copy ran; a missing revision or hash
+alone is disclosed but does not make coverage incomplete. An incomplete review is
+never reported as clean.
+
+## 4. Merge, synthesize and verify
 
 - Merge findings with the same cause across lenses into one, keeping the strongest
   evidence and the highest supported priority.
-- Spot-check every blocking finding and a sample of follow-ups against the pinned
+- **Architecture synthesis.** For a PR, synthesize only when changed behavior or
+  lens evidence implicates an invariant shared across entry points, retries or
+  instruction sources; otherwise record `not triggered` with the reason. For an
+  audit, synthesize in-scope findings and trace only implicated operations; keep
+  out-of-window context separate. Name the invariant and its intended owner,
+  compare expected and observed outcomes along reachable paths as in
+  [contract drift](reviewers/contract-drift.md), and label each failure introduced
+  or inherited against the pinned base (the merge base for a PR, the revision
+  before the window for a window audit; for a full audit, only where history
+  shows it). Verify durable effects by reading them back. When instruction
+  selection matters, verify the selected source and precedence in a fresh
+  context; a mismatch is a defect only if the selected source runs and changes
+  behavior. Report the smallest fix at the owning boundary and
+  mark these findings as coordinator synthesis, citing the lens evidence they
+  connect. Do not flag intentional differences, unreachable paths or unsupported
+  hypotheses.
+- Deduplicate by cause and violated invariant. Spot-check every blocking finding,
+  every synthesized finding and a sample of follow-ups against the pinned
   revision; drop or downgrade claims that do not hold.
 - Report the pinned scope (and, for a PR, whether it was rechecked at delivery or
-  is snapshot-only), lenses run and skipped, merged findings in the shared
-  format, unsupported suspicions, and checks run or not run. Say explicitly when
-  there are no blocking findings.
+  is snapshot-only), the coverage trace, whether coverage is complete, the
+  synthesis outcome, merged findings in the shared format, unsupported
+  suspicions, and checks run or not run. Say explicitly when there are no
+  blocking findings.
 
 ## Authority
 

@@ -33,6 +33,11 @@ the one that wrote them.
   missing from that layout. Flag absolute local paths in either case.
 - **Capability assumptions.** Instructions that require subagents, a browser, network
   access or a particular tool should say what to do when the runtime lacks it.
+- **Selected copy.** When several copies of a skill or instruction file exist,
+  record which one each runtime actually loads and whether it was discovered
+  natively or read directly; mark a runtime you could not check as unverified.
+  A stale copy is a finding only when a runtime selects it and that changes
+  behavior.
 
 For each finding, name the runtime that would fail and how. Report in the
 [shared finding format](finding-format.md).
