@@ -12,8 +12,8 @@ coverage trace and the final report.
 
 ## 1. Pin the scope
 
-Read the governing request and repository instructions, such as `AGENTS.md`. Then
-pin one of:
+Read the governing request and repository instructions, such as `AGENTS.md`. Record
+the review start in UTC for compatibility age checks, then pin one of:
 
 - **PR head.** Record the head SHA, actual target branch (do not assume `main`)
   and merge base (`git merge-base <target> <head>`). Review the head against that
@@ -35,7 +35,7 @@ pin one of:
 | [Security](reviewers/security.md) | Code, config, dependencies, permissions or trust boundaries change where security can be affected; explicit security audits, even without a diff |
 | [Code quality](reviewers/code-quality.md) | Code or tests change |
 | [Test quality](reviewers/test-quality.md) | Tests or tested behavior change, or an explicitly requested audit includes test quality |
-| [Complexity](../complexity-killer/SKILL.md) | New logic, state, gates, retries or abstractions |
+| [Complexity](../complexity-killer/SKILL.md) | New logic, state, gates, retries or abstractions; migration or compatibility behavior in PR touched or affected paths |
 | [Performance](../performance-review/SKILL.md) | Changed paths affect latency, throughput or resources |
 | [Documentation](reviewers/docs.md) | Docs change, or code changes something documented |
 | [Structure and modularization](reviewers/structure.md) | Files are added, moved or grow large; audits |
@@ -50,6 +50,14 @@ Keep test-quality review scoped to affected tests and behavior, not unrelated su
 Keep security review scoped to affected assets and trust paths, expanding across files
 only as needed to establish control, defenses and impact. Unrelated docs-only changes
 can skip security with a reason; security-relevant instructions are not an automatic skip.
+
+Use the [migration and compatibility check](../complexity-killer/SKILL.md#migration-and-compatibility)
+within complexity review for PRs and within contract review for full and bounded
+audits, even without new logic. Pass the pinned UTC start and linked guidance to
+the lens doing the check. Include existing paths in full audits; for windowed or
+path-bounded audits, report only in-scope paths and use earlier history for context,
+not coverage. Use the existing lens coverage row and finding format; do not add a
+separate reviewer, report or gate. Look up history only for in-scope candidates.
 
 ## 3. Run each lens independently
 

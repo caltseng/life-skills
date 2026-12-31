@@ -213,3 +213,26 @@ observer. The intake's chart-state and intentional-adapter fixtures are outside
 this plan and were not run. Remaining work: observe an `independent` lens run
 in a runtime with working delegation, and find a way to get truthful
 `sequential` reasons that observed runs actually follow.
+
+## Migration and compatibility pilot
+
+A fresh reviewer used explicit direct reads from a copied sibling bundle
+(`pr-review` SHA-256 prefix `62e1a07ef5db`, `complexity-killer` `9e04ba05ede2`,
+and `contract-drift` `4e02e37d2e02`). The synthetic comparisons shared a pinned
+start of `2026-12-31T00:00:00Z`. The PR head and audit snapshot were `8e66e64`;
+the PR target and merge base were `7a359fc`, unchanged when rechecked.
+
+| Comparison | Existing lens used | Observed finding |
+| --- | --- | --- |
+| PR touching the command and reader tables | Complexity | Remove only the inherited eight-day `alpha` alias; its recent rename did not reset its age |
+| Full audit | Contract drift | Same removal, including behavior that predates the audit window |
+| Audit window starting Dec 30, 00:00 UTC | Contract drift | Same inherited finding on the in-window command table; earlier commits established age, not coverage |
+| Same window limited to `saved.txt` | Contract drift | No removal finding; out-of-scope aliases were not counted |
+
+The reviewer retained the retired `beta` and `gamma` aliases (exactly 168 and
+144 hours old), the older reader still required for saved v1 data and recovery,
+and a URL mapping with neither verified default-branch landing nor support
+evidence. Each run was sequential and limited to the compatibility check; the
+pilot explicitly excluded other lenses. Bundle-relative links and anchors
+resolved. The fixture tested review decisions, not runtime behavior or native
+skill discovery.
