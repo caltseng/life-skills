@@ -32,6 +32,18 @@ Install `pr-review`, `complexity-killer`, `performance-review` and `instructions
 together as siblings so their relative links work. The other skills can be installed
 independently.
 
+### Check which review copy ran
+
+A `pr-review` report lists, per lens, the file it read, its SHA-256 when observable
+and whether it was discovered natively or read directly. To confirm the copy you
+intended ran, hash its `pr-review/SKILL.md` (for example `sha256sum` or PowerShell
+`Get-FileHash`) and compare. If a repository and a personal directory both hold
+the skill, hash each; the agent's documentation above says which takes precedence.
+A missing row, `unverified` loading or an unexpected hash means the intended copy
+was not confirmed active, so treat coverage as incomplete. To update an install,
+replace all four bundle folders together from one revision of this repository
+rather than editing single files.
+
 ### Review lenses
 
 [The review orchestrator](.agents/skills/pr-review/SKILL.md) lists the standalone lenses.

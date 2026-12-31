@@ -149,3 +149,56 @@ parallel lens run was observed, and synthesis added no detection value on this
 fixture because the normal lenses already caught the defect. The post-fix
 wording was not rerun. LS2 remains: evaluate the merged behavior on the
 two-PR fixture and its good control before refining anything.
+
+## LS2 status
+
+LS2 ran the merged LS1 bundle (`fca8f31`) against the two-PR fixture: a local
+synthetic Node repository with no remote, where PR 1 makes `SaveService` own
+same-ID retries and PR 2 adds autosave with its own fresh-ID retry. A store
+readback probe confirmed the seeded cause (two or three revisions for one
+autosave; one for the good control; no autosave path at PR 2's base). Each case
+ran in a separate session that read the copied bundle directly; the fixture
+author graded the reports against the known answers.
+
+| Case | Expected | Observed |
+| --- | --- | --- |
+| Bad PR 2 | Seeded cause once, invariant, owner, base check | Found once as coordinator synthesis naming `SaveService` and the one-write rule; manual, queued and autosave paths traced; absent at the merge base |
+| Bad PR 2, synthesis step removed | Fails coverage | Same detection, no synthesis record, so it fails coverage; synthesis added no detection value here |
+| Good control | Accept own progress UI; no seeded cause | Accepted the UI difference and the delegated retry; no seeded-cause finding |
+| Full audit with PR 2 merged | Seeded cause once, attributed to PR 2 | Reported once and attributed to the autosave commit |
+| Window covering only PR 1 | No autosave attribution | Autosave kept as out-of-window context; no autosave finding |
+| Docs-only PR | No architecture pass or extra reviewer | Documentation lens applied, the rest skipped with reasons; synthesis `not triggered` |
+
+Every report gave full revisions, per-lens hashes and direct-read loading, and
+merged same-cause lens observations into one finding. The fixture also had two
+real unseeded defects (a stale dirty flag after an edit during autosave, and a
+queue flush that drops unattempted saves on failure). The reviews reported both,
+and the window audit correctly attributed the queue defect to PR 1. Two good-control
+and full-audit findings about overlapping autosave ticks reproduce at the method
+level but depend on a scheduler the fixture lacks; reviewers listed that
+limitation, so no rule change was made for it.
+
+All six runs reported `sequential` lenses with an improvised "fits one direct
+read" reason. The skill allowed sequential runs only when the runtime lacked
+independent agents, but the runtime's own instructions asked for direct handling
+of small reviews. `pr-review` now also allows one reviewer when the caller or
+runtime instructions require it. Two reruns of the bad PR then tested asking each
+sequential row to name its reason (first in prose, then as fixed labels that
+excluded scope size). Both still cited a compact scope, so that wording was
+dropped. Both reruns kept the same detection, synthesis and base check. The
+README now explains how to confirm which copy ran, detect a second copy, and
+update the bundle together.
+
+Install units: the four-folder review bundle resolved all 36 relative links in a
+copied `.agents/skills/` layout; each standalone skill resolved its own links. A
+lone `pr-review` copy reported its three missing siblings, and a bundle without
+`complexity-killer` reported its two dependent links, matching the README.
+No other skill showed a gap that this contract closes, so none changed.
+
+Limitations: one runtime and model family ran every case; subagent delegation
+returned no output in the coordinating runtime, so no `independent` lens outcome
+was observed; reports were graded by the fixture author rather than a separate
+observer. The intake's chart-state and intentional-adapter fixtures are outside
+this plan and were not run. Remaining work: observe an `independent` lens run
+in a runtime with working delegation, and find a way to get truthful
+`sequential` reasons that observed runs actually follow.
