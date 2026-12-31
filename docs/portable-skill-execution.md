@@ -1,5 +1,10 @@
 # Portable skill execution and evaluation plan
 
+This is a historical record of the LS1 and LS2 design and evaluation, not a
+work queue or runtime instructions. Follow the executable
+[`pr-review` skill](../.agents/skills/pr-review/SKILL.md) for the current
+review procedure.
+
 ## Problem and scope
 
 At main `ad4f227`, [`pr-review`](../.agents/skills/pr-review/SKILL.md) pins a PR
@@ -21,16 +26,14 @@ owns finding shape, [#32](https://github.com/caltseng/life-skills/pull/32)
 owns operation tracing, [#34](https://github.com/caltseng/life-skills/pull/34)
 checks links in the documented install layout, and
 [#35](https://github.com/caltseng/life-skills/pull/35) rechecks the PR comparison.
-Replacement slices for those changes are superseded. Keep the landed
+Replacement slices for those changes were superseded. The merged
 [Wrapped](https://github.com/caltseng/life-skills/pull/33) and
-[Android](https://github.com/caltseng/life-skills/pull/36) fixes, open prayer-sheet
-[#37](https://github.com/caltseng/life-skills/pull/37) and merged expense
-[#38](https://github.com/caltseng/life-skills/pull/38) separate. Before each
-implementation PR, refresh main, applicable audit findings and open PRs;
-credit work that landed and fold genuine overlap into the owning slice
-rather than filing duplicate items. No portfolio audit is part of this plan.
+[Android](https://github.com/caltseng/life-skills/pull/36) fixes, prayer-sheet
+[#37](https://github.com/caltseng/life-skills/pull/37), and expense
+[#38](https://github.com/caltseng/life-skills/pull/38) were separate from this
+effort. The plan did not include a portfolio audit.
 
-## Target contract
+## Original target contract
 
 A substantial skill defines only the inputs, preconditions, procedure,
 evidence, completion rule and truthful fallback needed for its outcome.
@@ -66,14 +69,14 @@ it runs and changes behavior. Report the smallest fix at the owning boundary.
 Do not flag intentional differences, unreachable paths or unsupported
 hypotheses. Deduplicate by cause and violated invariant.
 
-## Ordered changes
+## Completed changes
 
-| ID | Owner and files | Delivery, compatibility and rollback |
+| ID | Merged change | Outcome |
 | --- | --- | --- |
-| **LS1** | Review maintainer: `pr-review/SKILL.md`, `reviewers/contract-drift.md` and, for trace/evidence conventions only, `reviewers/finding-format.md` and `reviewers/runtime-compat.md` under `.agents/skills/pr-review/`. | Blocked until all seven plan check-ins land. Add the coordinator's coverage trace and architecture synthesis for PRs and both audit modes; preserve existing lens triggers, finding consumers and authority boundaries. Pilot in a copied sibling bundle beside the previous revision; migrate by updating the bundle together. Remove only orchestration prose superseded by the trace; revert the LS1 changes together if the pilot misreports coverage or loses portability. |
-| **LS2** | Review maintainer: the same review bundle; another skill's maintainer only if evaluation verifies a gap in that skill. | Start only after verifying LS1 is merged into the default branch. Evaluate the merged behavior before refining it. Leave unrelated skills unchanged unless evidence establishes a gap; keep existing inputs, permissions and install units, and make any justified change independently reversible. |
+| **LS1** | [#43](https://github.com/caltseng/life-skills/pull/43) | Added the coverage trace and architecture synthesis to the review bundle and piloted it in a copied sibling bundle. |
+| **LS2** | [#44](https://github.com/caltseng/life-skills/pull/44) | Evaluated the merged LS1 behavior on the two-PR fixture, refined sequential review guidance, and left unrelated skills unchanged. |
 
-## Evaluation and decision rules
+## Original evaluation and decision rules
 
 **LS1:** Use small synthetic comparisons with known answers: a complete review
 with independent lenses and duplicate observations of one cause; a misleading
@@ -122,7 +125,7 @@ observed execution cannot substantiate coverage; a centralized runtime adapter
 would undermine standalone use. Start with a short portable contract and fixture
 evidence rather than adding runtime machinery.
 
-## LS1 status
+## LS1 pilot results
 
 LS1 adds the coordinator coverage trace (lens, source read, loading method,
 outcome and reason), the architecture synthesis step, introduced-versus-inherited
@@ -147,10 +150,10 @@ read files and, when triggered, base-versus-head checks.
 Limitations: one runtime and one model family ran the pilot, no delegated or
 parallel lens run was observed, and synthesis added no detection value on this
 fixture because the normal lenses already caught the defect. The post-fix
-wording was not rerun. LS2 remains: evaluate the merged behavior on the
-two-PR fixture and its good control before refining anything.
+wording was not rerun in the LS1 pilot. LS2 evaluated the merged behavior on
+the two-PR fixture and its good control, as recorded below.
 
-## LS2 status
+## LS2 evaluation results
 
 LS2 ran the merged LS1 bundle (`fca8f31`) against the two-PR fixture: a local
 synthetic Node repository with no remote, where PR 1 makes `SaveService` own
@@ -210,9 +213,9 @@ Limitations: one runtime and model family ran every case; subagent delegation
 returned no output in the coordinating runtime, so no `independent` lens outcome
 was observed; reports were graded by the fixture author rather than a separate
 observer. The intake's chart-state and intentional-adapter fixtures are outside
-this plan and were not run. Remaining work: observe an `independent` lens run
-in a runtime with working delegation, and find a way to get truthful
-`sequential` reasons that observed runs actually follow.
+this plan and were not run. The evaluation did not establish how well
+independent lens execution works with delegation or whether sequential runs
+consistently report why they ran sequentially.
 
 ## Migration and compatibility pilot
 
