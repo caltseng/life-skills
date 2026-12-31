@@ -5,6 +5,7 @@ Reusable agent skills for evidence-based workflows:
 - [complexity-killer](.agents/skills/complexity-killer/SKILL.md) finds unnecessary complexity and blockers.
 - [performance-review](.agents/skills/performance-review/SKILL.md) traces workload costs and bottlenecks.
 - [pr-review](.agents/skills/pr-review/SKILL.md) reviews an exact PR head or audits a repository or time window.
+- [bug-bash](.agents/skills/bug-bash/SKILL.md) runs LLM-driven exploratory testing in a real browser and reports reproduced findings and coverage.
 - [instructions-audit](.agents/skills/instructions-audit/SKILL.md) trims and untangles agent instructions, skills and prompts.
 - [expense-receipt-inventory](.agents/skills/expense-receipt-inventory/SKILL.md) builds itemized expense inventories from exports and receipts.
 - [github-wrapped](.agents/skills/github-wrapped/SKILL.md) turns a username and year into an evidence-backed GitHub recap.
@@ -59,6 +60,7 @@ for the review coverage contract and its evaluation.
 - "Use complexity-killer to simplify this change without weakening safeguards."
 - "Use performance-review to find bottlenecks in this workload."
 - "Use pr-review to review this PR at its current head."
+- "Use bug-bash on this app's local preview and report what you find." Without skill discovery: "Read .agents/skills/bug-bash/SKILL.md and follow it to bug-bash this app."
 - "Use instructions-audit on this repository's AGENTS.md and skills."
 - "Use expense-receipt-inventory with this export to inventory last year's vehicle repairs."
 - "Use github-wrapped for USERNAME for YEAR."
