@@ -37,9 +37,7 @@ removing or consolidating it:
 
 - **Speculative or obsolete edge cases:** what reachable input/state requires this branch
   today? Check current requirements and tests, not just its age or rarity.
-- **Compatibility scaffolding:** which supported consumer, version or platform still
-  needs the adapter, alternate schema or legacy path? Search callers and support policy;
-  state uncertainty about external consumers rather than declaring them nonexistent.
+- **Compatibility scaffolding:** apply the [migration and compatibility check](#migration-and-compatibility).
 - **Repeated defenses and state:** which boundary owns validation or the source of truth?
   Determine whether checks enforce different trust boundaries or timing guarantees.
   Look for state that can drift, duplicated predicates and repeated transformations.
@@ -61,6 +59,27 @@ Do not preserve every existing branch by default, delete a guard just because it
 an edge case, or treat a passing happy-path test as proof a safeguard is unnecessary.
 A test that merely encodes old behavior is evidence to interpret, not an immutable
 product requirement.
+
+### Migration and compatibility
+
+Look in scope for migration-only logic, old readers or keys, aliases, transitional
+fallbacks, dual writes and version shims. Check current consumers and support policy,
+including external APIs, supported upgrades, persisted data, recovery, old links and
+supported contracts. No local references does not prove obsolescence.
+
+Recommend removal only when evidence shows the behavior is both obsolete and old:
+it landed on the default branch strictly more than 168 hours before the pinned UTC
+review start (pin it at the start if running standalone). Use focused Git history and
+merge or landing evidence, not file timestamps or author dates. Trace moves and
+renames without resetting the clock; date material replacements from their own
+landing. Exactly 168 hours and younger do not qualify. This cutoff does not define
+the audit window.
+
+Keep needed or uncertain paths and record a short reason (including unverified age
+or support), without turning them into removal findings. In PRs, distinguish
+introduced issues from inherited cleanup against the pinned base. Use the existing
+finding format for actionable cleanup; do not rewrite applied migrations or
+recommend deleting data. This check grants no edit or merge authority.
 
 ## Produce a concise, actionable audit
 
