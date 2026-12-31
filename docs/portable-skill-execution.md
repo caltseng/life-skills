@@ -120,5 +120,32 @@ as relevant to that concern.
 template for trivial skills, or changes to Phalanx. A prose-only checklist without
 observed execution cannot substantiate coverage; a centralized runtime adapter
 would undermine standalone use. Start with a short portable contract and fixture
-evidence rather than adding runtime machinery. This check-in changes only docs
-and does not modify or execute skills.
+evidence rather than adding runtime machinery.
+
+## LS1 status
+
+LS1 adds the coordinator coverage trace (lens, source read, loading method,
+outcome and reason), the architecture synthesis step, introduced-versus-inherited
+labels and selected-copy checks to the review bundle. It replaces the single
+"never claim independent review" sentence; lens triggers, the finding shape and
+authority are unchanged.
+
+Pilot, run in copied sibling bundles of the previous and new revisions against
+a local synthetic repository with no remote:
+
+| Case | Previous bundle | New bundle |
+| --- | --- | --- |
+| Autosave PR that retries with a fresh request ID | Found the defect; listed lenses as sequential with no source identities, base comparison or synthesis record | Found the same defect; 13 coverage rows matched the 9 files actually read, with hashes and `sequential` outcomes; synthesis triggered on the shared save invariant and compared base and head |
+| Docs-only PR | Not run | Two lenses `sequential`, eleven skipped with reasons, synthesis `not triggered`, no extra reviewer |
+| Synthetic misleading partial, blocked, direct-read, changed merge base and stale-copy reports, judged by a separate observer | Rejected only through general reporting rules; silent on blocked lenses | Rejected each by an explicit rule; three wording ambiguities it found were fixed |
+
+Relative links resolve in both copied bundles (35 and 36 checked); a lone
+`pr-review` copy still needs its three siblings, as documented. The new bundle
+adds about 3 KB (10%) to `pr-review`; the only extra work observed was hashing
+read files and, when triggered, base-versus-head checks.
+
+Limitations: one runtime and one model family ran the pilot, no delegated or
+parallel lens run was observed, and synthesis added no detection value on this
+fixture because the normal lenses already caught the defect. The post-fix
+wording was not rerun. LS2 remains: evaluate the merged behavior on the
+two-PR fixture and its good control before refining anything.
