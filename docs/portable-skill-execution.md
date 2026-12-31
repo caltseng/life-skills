@@ -172,16 +172,17 @@ author graded the reports against the known answers.
 Every report gave full revisions, per-lens hashes and direct-read loading, and
 merged same-cause lens observations into one finding. The fixture also had two
 real unseeded defects (a stale dirty flag after an edit during autosave, and a
-queue flush that drops unattempted saves on failure). The reviews reported both,
-and the window audit correctly attributed the queue defect to PR 1. Two good-control
+queue flush that drops unattempted saves on failure). Every autosave review
+mentioned the dirty flag; both audits reported the queue defect, and the window
+audit attributed it to PR 1. Two good-control
 and full-audit findings about overlapping autosave ticks reproduce at the method
 level but depend on a scheduler the fixture lacks; reviewers listed that
 limitation, so no rule change was made for it.
 
 All six runs reported `sequential` lenses with an improvised "fits one direct
 read" reason. The skill allowed sequential runs only when the runtime lacked
-independent agents, but the runtime's own instructions asked for direct handling
-of small reviews. `pr-review` now also allows one reviewer when the caller or
+independent agents; a likely driver is the runtime's own guidance to handle small
+reviews directly, though no report cited it. `pr-review` now also allows one reviewer when the caller or
 runtime instructions require it. Two reruns of the bad PR then tested asking each
 sequential row to name its reason (first in prose, then as fixed labels that
 excluded scope size). Both still cited a compact scope, so that wording was
@@ -191,8 +192,9 @@ update the bundle together.
 
 Install units: the four-folder review bundle resolved all 36 relative links in a
 copied `.agents/skills/` layout; each standalone skill resolved its own links. A
-lone `pr-review` copy reported its three missing siblings, and a bundle without
-`complexity-killer` reported its two dependent links, matching the README.
+lone `pr-review` copy left exactly its three sibling links unresolved, and a bundle
+without `complexity-killer` left its two dependent links unresolved, matching the
+README's install guidance.
 No other skill showed a gap that this contract closes, so none changed.
 
 Limitations: one runtime and model family ran every case; subagent delegation
