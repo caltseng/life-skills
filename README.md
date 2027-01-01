@@ -8,6 +8,7 @@ Reusable agent skills for evidence-based workflows:
 - [bug-bash](.agents/skills/bug-bash/SKILL.md) runs LLM-driven exploratory testing in a real browser or against a real CLI, API, library, or agent skill, and reports reproduced findings and coverage without fixing bugs.
 - [instructions-audit](.agents/skills/instructions-audit/SKILL.md) trims and untangles agent instructions, skills and prompts.
 - [expense-receipt-inventory](.agents/skills/expense-receipt-inventory/SKILL.md) builds itemized expense inventories from exports and receipts.
+- [finance-reports](.agents/skills/finance-reports/SKILL.md) refreshes a private finance workbook from Monarch Money and can render private HTML summaries.
 - [github-wrapped](.agents/skills/github-wrapped/SKILL.md) turns a username and year into an evidence-backed GitHub recap.
 - [goodreads-export](.agents/skills/goodreads-export/SKILL.md) guides full Goodreads account downloads and library CSV backups.
 - [country-prayer-sheet](.agents/skills/country-prayer-sheet/SKILL.md) researches Operation World and local Christian sources for specific church and mission prayers in a one-page PDF with landmark and people photos.
@@ -66,6 +67,7 @@ the current procedure.
 - "Use bug-bash on this app's local preview and report what you find." Without skill discovery: "Read .agents/skills/bug-bash/SKILL.md and follow it to bug-bash this app."
 - "Use instructions-audit on this repository's AGENTS.md and skills."
 - "Use expense-receipt-inventory with this export to inventory last year's vehicle repairs."
+- "Use finance-reports to refresh my private workbook from this Monarch export and render an HTML summary."
 - "Use github-wrapped for USERNAME for YEAR."
 - "Use goodreads-export to download a copy of my Goodreads data."
 - "Use country-prayer-sheet to make an A4 prayer sheet for Nepal, starting with Operation World and local church sources."
